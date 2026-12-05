@@ -1,6 +1,11 @@
-# VelaPulse 组织治理
+# VelaPulse 组织治理规范
 
-**v0 草案／待审 · 2026-12-05。** 已确定使用 GitHub 仓库 Wiki 维护治理。以下规则供维护者审核；发布草案不表示新增模板、门禁或 Bot 权限，也不覆盖各仓已生效的约定。
+| 项目 | 当前记录 |
+| --- | --- |
+| 版本与状态 | `v0.1` 候审稿，未批准、未生效 |
+| 审议记录 | [组织治理提案 #1](https://github.com/velapulse/.github/issues/1)。这里讨论条文，记录批准范围和固定修订。 |
+| 本轮批准人 | 组织 Owner [@Luo-root](https://github.com/Luo-root)，待本人明确决定。 |
+| 适用边界 | 拟作为 `velapulse` 仓库的共用协作规范；本次仅发布文本供审议，沿用各仓现行约定、门禁与权限。 |
 
 ## 从哪里开始
 
@@ -16,11 +21,11 @@
 
 - **组织共用规则**在本 Wiki。组织主页、官网和仓库 README 可以给入口，不维护平行正文。
 - **各仓的治理做法**在各仓自己的 Wiki：列出维护者、贡献入口、CI 检查、发布、Bot 和已批准的例外；共用规则链接回这里，不在每仓复制。
-- **讨论、拍板与任务进度**留在 Issue；代码交付和证据留在 PR、检查及 Release。规则通过后更新对应 Wiki，并在 Issue 回填 Wiki 修订记录。
+- **讨论、批准与任务进度**留在 Issue；代码交付和证据留在 PR、检查及 Release。批准指向具体候审修订；生效后在 Issue 回填生效日期与固定 Wiki 修订。
 - **技术契约和实际行为**由对应仓的源码、配置、版本化技术文档以及 GitHub 生效设置决定。Wiki 不替代 CI、Ruleset、Issue／PR 模板、安全报告文件或 `AGENTS.md`。
 
 ## 怎么开始实施
 
-先审阅组织规则；再按 [deep-code-review 首仓适配 #31](https://github.com/velapulse/deep-code-review/issues/31) 小批试行贡献入口、检查正反例与回退。试点结果单独记录后，才决定组织默认模板和其他仓的接入顺序。Pulse 的现有门禁保持不变；迁入需要另有迁移方案与验收。
+先在 [组织治理提案 #1](https://github.com/velapulse/.github/issues/1) 审议组织规则；获准后再按 [deep-code-review 首仓适配 #31](https://github.com/velapulse/deep-code-review/issues/31) 分步验证贡献入口、检查正反例与回退。#31 不代替组织规则批准。试点结果单独记录后，才决定组织默认模板及其他仓的接入顺序。Pulse 的现有门禁保持不变；迁入另拟方案、另行验收。
 
 维护者可以在 [组织治理仓的 Issues](https://github.com/velapulse/.github/issues) 讨论共用规则，具体仓的适配回各仓讨论。公开页面不放凭据、私人联系方式或未公开的安全报告。

@@ -1,6 +1,6 @@
 # 自动初审与标签
 
-**v0 草案／待审。** `velapulse-review-bot` 提供审查意见和分类建议，不替代维护者。返回 [Wiki 首页](https://github.com/velapulse/.github/wiki/Home)，参阅 [质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release)。
+**`v0.1` 候审稿，未生效。** `velapulse-review-bot` 提供审查意见和分类建议，不替代维护者。返回 [Wiki 首页](https://github.com/velapulse/.github/wiki/Home)，参阅 [质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release)。
 
 ## 启用范围与边界
 
