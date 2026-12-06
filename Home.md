@@ -9,20 +9,23 @@
 
 | 项目 | 当前记录 |
 | --- | --- |
-| 版本 | `v0.2` 候审稿 |
+| 版本 | `v0.2` 候审稿。本轮修订取代 `134397f`，新固定修订见议题里的版本评论。 |
 | 生效状态 | **未批准、未生效。** 现行协作仍按各仓已有约定、门禁与权限执行。 |
-| 审议入口 | [组织治理提案 #1](https://github.com/velapulse/.github/issues/1)。`v0.1`（Wiki 修订 `f83e1ba`）的审议范围不变；`v0.2` 的审议从该议题的评论起算，结论同样要绑定固定修订。 |
+| 审议入口 | [组织治理提案 #1](https://github.com/velapulse/.github/issues/1)。`v0.1`（Wiki 修订 `f83e1ba`）的审议范围不变；`v0.2` 的审议从该议题的评论起算，结论同样要绑定固定修订。**`v0.2` 每一版的固定修订与固定差异都记在该议题的版本评论里，最新一条即当前候审稿。** |
+| 怎么进正式审议 | **日常导航看最新版；正式审议从议题里的固定页面清单或固定差异进入。** 固定修订页（`…/wiki/<页>/<SHA>`）里的导航链接会跳回最新页面，读条文时以固定修订页的正文为准。固定差异的写法是 `https://github.com/velapulse/.github/wiki/_compare/f83e1bab6e4b017024e30821d8e5b8854ada56d4...<被审议的固定修订>`，把后者换成议题版本评论里记的 SHA（该形式已实测可访问）。 |
 | 本轮批准人 | 组织 Owner [@Luo-root](https://github.com/Luo-root)，须由其本人在议题中留下明确结论。建单、发布候审稿、他人赞同或关闭议题都不代替批准。 |
 | 适用边界 | 拟作为 `velapulse` 各仓的共用协作规范。本次只发布文本供审议：不迁仓、不下发模板、不创建标签、不改任何 Ruleset、CI 或 Bot 配置。 |
 
 ## 目录分三层
 
-页面按「被谁依赖」分层。**内容依赖只能向下**：上层页可以引用下层页，下层页不引用上层页，同层页之间不互相引用。需要同层信息时，把它上提到基础层，而不是加一条横向链接。
+页面按「被谁依赖」分层。**同一条规则只在它的归属页定义一次**，别的页链接过去、不复制正文；导航与入口可以互链，跨层引用也允许。判断标准是「这条规则该由谁维护」，不是「链接指向哪一层」。
+
+归属这样分：状态与转移条件写在[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)，批准与执行授权写在[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)，提案格式与裁决写在[提案与决策](https://github.com/velapulse/.github/wiki/Proposals)，送审操作与 Type／标签选法写在[贡献与交付](https://github.com/velapulse/.github/wiki/Contributing)，验收证据写在[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release)。**不再单开标签规范页**——标签规则就在《贡献与交付》的开单入口。
 
 | 层 | 页 | 这一层负责 |
 | --- | --- | --- |
-| 基础层 | Home（本页）、[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)、[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates) | 定义所有页共用的东西：原则、状态、权限与例外。只被引用。 |
-| 规则层 | [提案与决策](https://github.com/velapulse/.github/wiki/Proposals)、[贡献与交付](https://github.com/velapulse/.github/wiki/Contributing)、[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release)、[审查与打标](https://github.com/velapulse/.github/wiki/Review-Bot) | 每一类工作怎么做的具体规则。只引用基础层。 |
+| 基础层 | Home（本页）、[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)、[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates) | 定义所有页共用的东西：原则、状态、权限与例外。被其他页引用。 |
+| 规则层 | [提案与决策](https://github.com/velapulse/.github/wiki/Proposals)、[贡献与交付](https://github.com/velapulse/.github/wiki/Contributing)、[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release)、[审查与打标](https://github.com/velapulse/.github/wiki/Review-Bot) | 每一类工作怎么做的具体规则。引用基础层，同层之间可以互链。 |
 | 场景层 | [仓库接入与各仓 Wiki](https://github.com/velapulse/.github/wiki/Repository-Maintenance)、[过程观测](https://github.com/velapulse/.github/wiki/Process-Metrics) | 特定场景怎么套用上面的规则。引用规则层与基础层。 |
 
 ## 从哪里开始

@@ -14,8 +14,8 @@
 
 | 对象 | 包含 |
 | --- | --- |
-| 提案 | 所有带 `proposal` 的 Issue |
-| Issue | 缺陷、功能、维护、CI 各类，按 Type 或首行性质区分 |
+| 提案 | 所有带 `proposal` 的 Issue；标签未创建或没贴标签时，用 `type:Task` 加正文首行「提案结论」人工筛 |
+| Issue | 缺陷、功能、维护、CI 与发布各类，按 Type 或首行性质区分 |
 | PR | Draft／Ready／Merged 全程 |
 
 ## 一、等待时长：哪里在等
@@ -34,10 +34,10 @@
 
 | 指标 | 定义 | 对应查询 |
 | --- | --- | --- |
-| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<日期>`（`<日期>` 填 30 天前的 ISO 日期；`updated:` 统计任意更新，含改标签和改状态，「有没有实质讨论」要人工看） |
-| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | `is:issue is:open status:"In review" updated:<日期>`（`<日期>` 填 7 天前；状态搜索目前是 public preview，未启用状态的仓按正文首行筛选） |
-| 等评审超期的 PR | 需要评审才能合，且创建超过 7 天 | `is:pr is:open review:required created:<日期>`（`<日期>` 填 7 天前） |
-| 已合并未上线 | 合并了、标记为需要发布，但没加 `released` | `is:pr is:merged label:<需要发布的标签> -label:released`；`label:` 不支持通配符，标签方案见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对) |
+| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（实测 `#1` 无标签，返回 0），标签建好前用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
+| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | `is:issue is:open status:"In review" updated:<2026-12-05`（把日期换成 7 天前；状态搜索目前是 public preview，未启用状态的仓按正文首行筛选）。`updated:` 不等于进入 `In review` 的时间 |
+| 等评审超期的 PR | 需要评审才能合，且创建超过 7 天 | `is:pr is:open review:required created:<2026-12-05`（把日期换成 7 天前） |
+| 已合并未上线 | 合并了、标记为需要发布，但没加 `released` | `is:pr is:merged label:<需要发布的标签> -label:released`；`label:` 不支持通配符，标签方案见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对)。**`released` 尚未创建，只作可选索引，不作为结项前提**；标签方案定下来之前用 `is:pr is:merged` 加 Milestone 或人工核对 |
 | 无人认领 | 没有负责人 | `is:issue is:open no:assignee` |
 | 未排期 | 没有 Milestone | `is:issue is:open no:milestone` |
 
@@ -62,9 +62,14 @@
 
 ## 怎么取数
 
-全部可以用 GitHub 查询串加 Issue／PR 时间线手工统计，**不需要引入新工具**。查询串见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#常用查询)；时长类指标从 Issue／PR 的时间线事件读时间戳；状态类指标用 `status:` 搜索（目前是 public preview，只匹配 Issue）。两个容易踩的坑：**`type:` 在搜索里表示 Issue 还是 PR**（`type:issue`／`type:pr`），不能用来筛 Issue Type；`label:` 不支持通配符。
+全部可以用 GitHub 查询串加 Issue／PR 时间线手工统计，**不需要引入新工具**。查询串见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#常用查询)；时长类指标从 Issue／PR 的时间线事件读时间戳；状态类指标用 `status:` 搜索（目前是 public preview，只匹配 Issue）。四个容易踩的坑：
 
-标签 `proposal`、`priority/*`、`released` 尚未创建时，相关指标暂时取不到数；创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
+- **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。
+- **`label:` 不支持通配符**，前缀式标签族要逐个列出或改用单一标签。
+- **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明；实测 23 个 Issue 中 `status:Backlog`=4、`no:status`=1、`-status:Backlog`=19），`-label:released` 在标签未创建时等于「全部」。统计前先确认分母，必要时加 `-no:status`。
+- **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）。
+
+标签 `proposal` 系列与 `released` 尚未创建时，相关指标暂时取不到数，改用上面的替代查询；`priority/*` 不再计划创建，优先级用原生 `Priority` 字段。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
 
 ## 怎么用
 
