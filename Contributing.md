@@ -33,7 +33,7 @@
 
 | 事项 | 怎么记 |
 | --- | --- |
-| 这是提案 | `proposal` 只标「这是提案」，不代表结论；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 若启用应互斥，且只反映已记录的结论。标签尚未创建前在正文**开头**写「提案结论：…」 |
+| 这是提案 | `proposal` 只标「这是提案」，不代表结论（已在 `.github` 创建；其他仓按需创建）；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 若启用应互斥，且只反映已记录的结论——**这三个结论标签尚未创建**，创建前在正文**开头**写「提案结论：…」 |
 | 优先级 | 用 `urgent`／`high`／`medium`／`low` 标签（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**）。**这四个标签只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段记工作量，别混用 |
 | 发布 | `released` 和拟议的 `needs-release` **都不作为开单或结项前提**；发布与验证以实际版本与验证记录为准 |
 

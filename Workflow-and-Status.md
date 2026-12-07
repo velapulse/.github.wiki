@@ -9,7 +9,7 @@
 | Issue 进展 | Issue 的 **Status** 字段 | 组织已启用 Issue Fields；例如 `#1`、`#31` 当前显示 `status=Backlog`、`type=Task`。Issue 状态目前是 GitHub public preview，行为可能变化。各仓若未显示该字段，由该仓维护者确认是否启用；未启用前在正文开头写「状态：…」代替。 |
 | Issue 类型 | Issue 的 **Type** 字段 | 组织已启用 `Bug`／`Feature`／`Task`。没有 Type 时在正文开头写清性质，不妨碍提交。 |
 | Issue 优先级 | `urgent`／`high`／`medium`／`low` 标签 | 组织统一用这四个标签记优先级（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**，须先获准再由有权限的人执行）。**它们只表示优先级**，不表示进度、结论或工作量。原生 `Priority` 字段存在但不再作为载体，原因与实测见下方「按优先级」。 |
-| 提案结论 | 批准人的结论评论与正文开头 | `proposal` 系列标签只作可选索引，尚未创建；**创建标签属于设置变更**，须先获准再由有权限的人执行。未创建前在正文开头写「提案结论：待决／接受／拒绝／暂缓／撤回／被取代」。 |
+| 提案结论 | 批准人的结论评论与正文开头 | `proposal` 只作可选索引（已在 `.github` 创建）；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 三个结论标签尚未创建，**创建标签属于设置变更**，须先获准再由有权限的人执行。未创建前在正文开头写「提案结论：待决／接受／拒绝／暂缓／撤回／被取代」。 |
 | PR 进展 | PR 自身的 Draft／Ready／Merged／Closed | GitHub 原生状态，不另建标签。 |
 | 排期 | Milestone | 记**交付目标**；优先级由 `urgent`／`high`／`medium`／`low` 标签记，两者不能互相代替。 |
 
@@ -181,9 +181,9 @@ PR 与 Issue 的引用写法：
 
 | 查询串 | 回答什么问题 |
 | --- | --- |
-| `is:issue is:open label:proposal` | 全部在审提案。**标签未创建或没贴标签时查不到**——实测 `#1` 没有标签，`label:proposal` 返回 0 |
-| `is:issue is:open type:Task` | 标签建好前的兜底：组织治理仓的提案目前都是 `Task` 且无标签，再人工看正文开头的「提案结论」。**这只是候选筛选——没设 Type 的提案搜不到，补 Type 之前会漏单**（实测 `deep-code-review` 23 个 Issue 里只有 1 个有 Type） |
-| `is:issue is:open label:proposal -label:proposal/accepted -label:proposal/rejected -label:proposal/not-plan` | 还没出结论的提案（标签创建后才有意义） |
+| `is:issue is:open label:proposal` | 全部在审提案。**标签未创建或没贴标签时查不到**——`proposal` 已在 `.github` 创建并贴在 `#1` 上，实测这条返回 1；没贴标签的提案仍然查不到 |
+| `is:issue is:open type:Task` | 该仓还没建 `proposal` 标签时的兜底：组织治理仓的提案都是 `Task`，再人工看正文开头的「提案结论」。**这只是候选筛选——没设 Type 的提案搜不到，补 Type 之前会漏单**（实测 `deep-code-review` 23 个 Issue 里只有 1 个有 Type） |
+| `is:issue is:open label:proposal -label:proposal/accepted -label:proposal/rejected -label:proposal/not-plan` | 还没出结论的提案（三个结论标签创建后才有意义） |
 
 ### 按 Issue Type
 

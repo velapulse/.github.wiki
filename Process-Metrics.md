@@ -34,7 +34,7 @@
 
 | 指标 | 定义 | 对应查询 |
 | --- | --- | --- |
-| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（实测 `#1` 无标签，返回 0），标签建好前用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛，**但没设 Type 的提案搜不到，补 Type 前会漏单**。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
+| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（`#1` 已贴 `proposal`，实测这条返回 1；没贴标签的提案仍查不到），没建这个标签的仓用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛，**但没设 Type 的提案搜不到，补 Type 前会漏单**。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
 | `In review` 超期 | 进入 `In review` 且停留超过 7 天 | 查询串只能粗筛出「当前还在等评审」的单：`is:issue is:open status:"In review"`（状态搜索目前是 public preview，未启用状态的仓按正文开头筛选）。**超期要按本轮进入 `In review` 的时间判断，从 Issue 时间线读那次状态变更的时间戳**——`updated:` 会被评论刷新，第八天在评论里催一下，这条就从 `updated:<` 清单里消失了 |
 | 等评审超期的 PR | 需要评审才能合，且创建超过 7 天 | `is:pr is:open review:required created:<2026-12-05`（把日期换成 7 天前） |
 | 已合并未上线 | 合并了、标记为需要发布，但没加 `released` | `is:pr is:merged label:<需要发布的标签> -label:released`；`label:` 不支持通配符，标签方案见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对)。**`released` 尚未创建，只作可选索引，不作为结项前提**；标签方案定下来之前用 `is:pr is:merged` 加 Milestone 或人工核对 |
@@ -71,7 +71,7 @@
 - **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。`-label:released` 在标签未创建时等于「全部」。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
 - **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）；`In review` 超期要从时间线读本轮进入 `In review` 的时间戳。
 
-标签 `proposal` 系列与 `released` 尚未创建、优先级四档在该仓尚未创建时，相关指标暂时取不到数，改用上面的替代查询。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
+标签 `proposal` 的三个结论档与 `released` 尚未创建、优先级四档在该仓尚未创建时，相关指标暂时取不到数，改用上面的替代查询。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
 
 ## 怎么用
 
