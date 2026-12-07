@@ -14,8 +14,8 @@
 
 | 对象 | 包含 |
 | --- | --- |
-| 提案 | 所有带 `proposal` 的 Issue；标签未创建或没贴标签时，用 `type:Task` 加正文首行「提案结论」人工筛 |
-| Issue | 缺陷、功能、维护、CI 与发布各类，按 Type 或首行性质区分 |
+| 提案 | 所有带 `proposal` 的 Issue；标签未创建或没贴标签时，用 `type:Task` 加正文开头「提案结论」人工筛，**但没设 Type 的提案搜不到** |
+| Issue | 缺陷、功能、维护、CI 与发布各类，按 Type 或正文开头的性质区分 |
 | PR | Draft／Ready／Merged 全程 |
 
 ## 一、等待时长：哪里在等
@@ -34,8 +34,8 @@
 
 | 指标 | 定义 | 对应查询 |
 | --- | --- | --- |
-| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（实测 `#1` 无标签，返回 0），标签建好前用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
-| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | `is:issue is:open status:"In review" updated:<2026-12-05`（把日期换成 7 天前；状态搜索目前是 public preview，未启用状态的仓按正文首行筛选）。`updated:` 不等于进入 `In review` 的时间 |
+| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（实测 `#1` 无标签，返回 0），标签建好前用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛，**但没设 Type 的提案搜不到，补 Type 前会漏单**。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
+| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | 查询串只能粗筛出「当前还在等评审」的单：`is:issue is:open status:"In review"`（状态搜索目前是 public preview，未启用状态的仓按正文开头筛选）。**超期要按本轮进入 `In review` 的时间判断，从 Issue 时间线读那次状态变更的时间戳**——`updated:` 会被评论刷新，第八天在评论里催一下，这条就从 `updated:<` 清单里消失了 |
 | 等评审超期的 PR | 需要评审才能合，且创建超过 7 天 | `is:pr is:open review:required created:<2026-12-05`（把日期换成 7 天前） |
 | 已合并未上线 | 合并了、标记为需要发布，但没加 `released` | `is:pr is:merged label:<需要发布的标签> -label:released`；`label:` 不支持通配符，标签方案见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对)。**`released` 尚未创建，只作可选索引，不作为结项前提**；标签方案定下来之前用 `is:pr is:merged` 加 Milestone 或人工核对 |
 | 无人认领 | 没有负责人 | `is:issue is:open no:assignee` |
@@ -62,12 +62,14 @@
 
 ## 怎么取数
 
-全部可以用 GitHub 查询串加 Issue／PR 时间线手工统计，**不需要引入新工具**。查询串见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#常用查询)；时长类指标从 Issue／PR 的时间线事件读时间戳；状态类指标用 `status:` 搜索（目前是 public preview，只匹配 Issue）。四个容易踩的坑：
+全部可以用 GitHub 查询串加 Issue／PR 时间线手工统计，**不需要引入新工具**。查询串见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#常用查询)；时长类指标从 Issue／PR 的时间线事件读时间戳；状态类指标用 `status:` 搜索（目前是 public preview，只匹配 Issue）。六个容易踩的坑：
 
-- **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。
+- **网页筛选框和 REST 搜索 API 的结果可能不同。** 本页与《流程与状态》的查询串都在仓库 Issues／PR 页面搜索框验证过；`GET /search/issues` 对个别语法结果不同（`type:` 的 `OR` 组合网页返回 3、REST 返回 0）。脚本取数时按 REST 的实际结果为准，并注明取数方式。
+- **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。**没设 Type 的单搜不到**，所以 `type:Task` 兜底会漏单。
+- **`field.<字段名>:<值>` 查自定义字段，但本组织的字段是 `ORG_ONLY`。** 官方语法是 `field.priority:high`、`field.priority:high,medium`；实测匿名网页视图返回 0，登录态 REST 返回的结果与真实字段值对不上（`field.priority:high` 把 Low、Urgent 和未设值的单都返回了）。按优先级取数前先确认当前身份看不看得到该字段，别把它写进脚本。
 - **`label:` 不支持通配符**，前缀式标签族要逐个列出或改用单一标签。
-- **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明；实测 23 个 Issue 中 `status:Backlog`=4、`no:status`=1、`-status:Backlog`=19），`-label:released` 在标签未创建时等于「全部」。统计前先确认分母，必要时加 `-no:status`。
-- **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）。
+- **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。`-label:released` 在标签未创建时等于「全部」。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
+- **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）；`In review` 超期要从时间线读本轮进入 `In review` 的时间戳。
 
 标签 `proposal` 系列与 `released` 尚未创建时，相关指标暂时取不到数，改用上面的替代查询；`priority/*` 不再计划创建，优先级用原生 `Priority` 字段。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
 
