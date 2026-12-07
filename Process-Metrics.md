@@ -1,6 +1,6 @@
 # 过程观测
 
-**`v0.2` 候审稿，未生效。** 本页是场景层：定义用什么量看流程是否健康。**只观测流程，不考核任何人。** 不排名、不归因到个人、不进评估函数、不设目标值。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+本页是场景层：定义用什么量看流程是否健康。**只观测流程，不考核任何人。** 不排名、不归因到个人、不进评估函数、不设目标值。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 这套指标是什么、不是什么
 
@@ -14,9 +14,9 @@
 
 | 对象 | 包含 |
 | --- | --- |
-| 提案 | 所有带 `proposal` 的 Issue；标签未创建或没贴标签时，用 `type:Task` 加正文开头「提案结论」人工筛，**但没设 Type 的提案搜不到** |
-| Issue | 缺陷、功能、维护、CI 与发布各类，按 Type 或正文开头的性质区分 |
-| PR | Draft／Ready／Merged 全程 |
+| 提案 | `proposal` 只用于识别提案类别；没建标签或没贴时，按[提案查询](https://github.com/velapulse/.github/wiki/Workflow-and-Status#提案)人工补齐。进度按 Issue 的原生状态，决定从评论和正文记录核对。 |
+| Issue | 缺陷、功能、维护、CI 与发布各类，按 Type 或正文开头的性质区分；开放进度和关闭原因看原生状态。 |
+| PR | 按 GitHub 的 Draft、Ready for review、Merged 和 Closed 区分。 |
 
 ## 一、等待时长：哪里在等
 
@@ -34,12 +34,12 @@
 
 | 指标 | 定义 | 对应查询 |
 | --- | --- | --- |
-| 长期无结论的提案 | 仍是草案，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）。**`label:proposal` 查不到没贴标签的提案**（`#1` 已贴 `proposal`，实测这条返回 1；没贴标签的提案仍查不到），没建这个标签的仓用 `is:issue is:open type:Task updated:<2026-12-05` 再人工筛，**但没设 Type 的提案搜不到，补 Type 前会漏单**。`updated:` 统计任意更新，含改标签和改状态，**不等于进入评审的时间**，「有没有实质讨论」要人工看 |
-| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | 查询串只能粗筛出「当前还在等评审」的单：`is:issue is:open status:"In review"`（状态搜索目前是 public preview，未启用状态的仓按正文开头筛选）。**超期要按本轮进入 `In review` 的时间判断，从 Issue 时间线读那次状态变更的时间戳**——`updated:` 会被评论刷新，第八天在评论里催一下，这条就从 `updated:<` 清单里消失了 |
+| 长期无结论的提案 | 开放、未记决定，且距最后一次更新超过 30 天 | `is:issue is:open label:proposal updated:<2026-12-05`（把日期换成 30 天前）只找候选，再核对决定评论和正文。没有 `proposal` 的候选按[提案查询](https://github.com/velapulse/.github/wiki/Workflow-and-Status#提案)补齐。`updated:` 统计任意更新，不等于最后一次实质讨论。 |
+| `In review` 超期 | 进入 `In review` 且停留超过 7 天 | 用 `is:issue is:open status:"In review"` 查当前状态，再从 Issue 时间线核对本轮进入状态的时间。未启用 Status 或看不到事件时间时记为缺数据，不从 `updated:`、标签或正文推算。 |
 | 等评审超期的 PR | 需要评审才能合，且创建超过 7 天 | `is:pr is:open review:required created:<2026-12-05`（把日期换成 7 天前） |
-| 已合并未上线 | 合并了、标记为需要发布，但没加 `released` | `is:pr is:merged label:<需要发布的标签> -label:released`；`label:` 不支持通配符，标签方案见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对)。**`released` 尚未创建，只作可选索引，不作为结项前提**；标签方案定下来之前用 `is:pr is:merged` 加 Milestone 或人工核对 |
+| 合并后仍待发布验收 | 需要发布或上线的 PR 已合并，但交付范围还未完成发布验收 | 从 `is:pr is:merged` 找候选，核对关联 Issue／发布单、实际版本和验证结果，见[发布核对](https://github.com/velapulse/.github/wiki/Workflow-and-Status#发布核对)。没有证据只能记待核对，不能认定没上线。 |
 | 无人认领 | 没有负责人 | `is:issue is:open no:assignee` |
-| 未排期 | 没有 Milestone | `is:issue is:open no:milestone` |
+| 未纳入交付目标 | 没有 Milestone，不等于未决定推进 | `is:issue is:open no:milestone` |
 
 积压量本身就是待办清单，不是分数：每一项都对应「补证据、缩小范围、明确暂缓、或指派负责人」中的某一个动作。
 
@@ -47,7 +47,7 @@
 
 | 指标 | 定义 | 健康信号 |
 | --- | --- | --- |
-| 提案结论分布 | 接受／拒绝／暂缓／撤回 各自占比 | **拒绝与暂缓占一定比例是健康的。** 接受率接近 100% 说明提案变成走过场，没人认真挑毛病 |
+| 提案决定分布 | 在已有决定的提案中，按评论和正文记录的有效决定计一次：接受、拒绝、暂缓、撤回或被取代。未记决定的不混进分母。 | **拒绝与暂缓都是正常结果。** 接受率接近 100% 时，再结合讨论记录看评审是否流于形式。 |
 | PR 评审结论分布 | 一次通过／要求修改／多轮往返 各自占比 | 全是「一次通过」说明评审在盖章；有一定比例的「要求修改」才说明评审在起作用 |
 | 缺陷复发 | 修复合并后 30 天内，同一模块出现同类缺陷的次数 | 偏高说明修复只处理了表象，或根因没回填到正文 |
 
@@ -68,10 +68,10 @@
 - **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。**没设 Type 的单搜不到**，所以 `type:Task` 兜底会漏单。
 - **优先级用 `urgent`／`high`／`medium`／`low` 标签取数**（`label:high`；多值用逗号 `label:high,urgent`），该仓尚未创建这四个标签时取不到数。原生 `Priority` 字段不作为载体：它在 Issues 页面没有筛选入口、只能手打 `field.priority:<值>`，且 **REST 搜索 API 对 `field.` 的结果不可信**（同一查询两次实测结果不同，还会返回没有该字段值的单）。
 - **`label:` 不支持通配符**，前缀式标签族要逐个列出或改用单一标签。
-- **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。`-label:released` 在标签未创建时等于「全部」。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
+- **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
 - **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）；`In review` 超期要从时间线读本轮进入 `In review` 的时间戳。
 
-标签 `proposal` 的三个结论档与 `released` 尚未创建、优先级四档在该仓尚未创建时，相关指标暂时取不到数，改用上面的替代查询。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
+分类和优先级标签缺失会降低相应索引的覆盖率，不能据此认定没有提案或没有高优先级事项。状态按原生控件取数；提案决定和发布结果缺少记录时，列出待核对项，不用标签补出一个结果。
 
 ## 怎么用
 

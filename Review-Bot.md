@@ -1,13 +1,13 @@
 # 审查与打标
 
-**`v0.2` 候审稿，未生效。** `velapulse-review-bot` 提供审查意见和分类建议，不替代维护者。本页只写规则与边界；**试点的实测证据不在本页**，记在[首仓适配 #31](https://github.com/velapulse/deep-code-review/issues/31)——规则页不跟着试点进度反复改。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+`velapulse-review-bot` 提供审查意见和分类建议，不替代维护者。本页只写规则与边界；**Bot 试点的实测证据不在本页**，记在[首仓适配 #31](https://github.com/velapulse/deep-code-review/issues/31)——规则页不跟着试点进度反复改。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 边界
 
 - **App 的安装范围不等于业务启用。** 由各仓确认准入范围；**当前试点仅处理公开的 `velapulse/deep-code-review`**。未准入、已转私有或可见性无法确认的仓，不向模型发送内容，也不写入。外部 fork 不扩大准入范围。
 - **审查只发送符合准入条件、通过校验的公开 PR 差异**给选定的外部模型服务。发布产物应关联被审查的提交。PR 内容不作为服务指令；没有实际运行测试或读取其他文件，就不宣称已做。
 - **Bot 不自动批准、不合并，也不作为合并门禁。** 它的意见要么改、要么给出反证、要么显式取舍，不能置之不理直接合并。
-- **打标与审查相互独立。** 只在新建时按明确的标题标记追加仓库已有的分类标签（`bug`、`enhancement`、`documentation`、`question`）；不把 Issue 内容送给模型，不覆盖人工标签，**不代设 Issue Type、优先级或任何决定**，重投也不恢复人工移除的标签。没有明确信号就不贴。标签怎么选见[贡献与交付的开单速查](https://github.com/velapulse/.github/wiki/Contributing#开单速查-type-与-label-怎么选)。
+- **打标与审查相互独立。** 只在新建时按明确的标题标记追加仓库已有的分类标签（`bug`、`enhancement`、`documentation`、`question`）；不把 Issue 内容送给模型，不覆盖人工标签，重投也不恢复人工移除的标签。**不代设 Issue Type、优先级、Issue 或 PR 状态及关闭原因，也不代写提案决定。** 没有明确信号就不贴。标签怎么选见[贡献与交付的开单速查](https://github.com/velapulse/.github/wiki/Contributing#开单速查-type-与-label-怎么选)。
 
 ## 逐仓准入与验收
 
@@ -17,7 +17,7 @@
 | --- | --- |
 | 能独立停用 | 该仓可以单独暂停审查或打标，不需要动其他仓 |
 | 暂停后无新写入 | 暂停期间不再产生审查评论，也不再追加标签 |
-| 不覆盖人工决定 | 人工移除的标签不被重投恢复；人工设置的 Issue Type、优先级与提案结论不被改写 |
+| 不覆盖人工决定 | 人工移除的标签不被重投恢复；Type、优先级、原生状态、关闭原因和已记录的提案决定不被改写 |
 | 审查结果可核对 | 每条审查意见能对应到具体提交；能区分「按策略跳过」「未完成」「执行失败」「实际写入」 |
 | 误报与漏报有记录 | 记录试点的误报、漏报、覆盖范围和耗时 |
 

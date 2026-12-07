@@ -1,27 +1,24 @@
 # 流程与状态
 
-**`v0.2` 候审稿，未生效。** 本页是基础层：定义提案、Issue、PR 各有哪些状态，谁在什么条件下改状态，什么时候可以关闭，以及怎么用查询串把待办查出来。具体的检查名、命令、发布步骤不在本页。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+本页定义 Issue（包括提案）和 PR 如何流转、何时可以关闭，以及怎么查询待办。具体检查命令和发布步骤不在本页。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 状态存在哪里
 
-| 对象 | 状态载体 | 说明 |
+**Issue 和 PR 的状态只用 GitHub 原生控件管理。** 提案沿用普通 Issue 的状态，不另设一套。Label 只作分类、分流或优先级索引，不记录进度、关闭结果、提案裁决或发布进展；正文也不维护另一份状态。[提案与决策](https://github.com/velapulse/.github/wiki/Proposals)规定的批准评论、理由和固定修订是决定记录，不是另一个要更新的状态。
+
+| 对象 | 原生状态 | 说明 |
 | --- | --- | --- |
-| Issue 进展 | Issue 的 **Status** 字段 | 组织已启用 Issue Fields；例如 `#1`、`#31` 当前显示 `status=Backlog`、`type=Task`。Issue 状态目前是 GitHub public preview，行为可能变化。各仓若未显示该字段，由该仓维护者确认是否启用；未启用前在正文开头写「状态：…」代替。 |
-| Issue 类型 | Issue 的 **Type** 字段 | 组织已启用 `Bug`／`Feature`／`Task`。没有 Type 时在正文开头写清性质，不妨碍提交。 |
-| Issue 优先级 | `urgent`／`high`／`medium`／`low` 标签 | 组织统一用这四个标签记优先级（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**，须先获准再由有权限的人执行）。**它们只表示优先级**，不表示进度、结论或工作量。原生 `Priority` 字段存在但不再作为载体，原因与实测见下方「按优先级」。 |
-| 提案结论 | 批准人的结论评论与正文开头 | `proposal` 只作可选索引（已在 `.github` 创建）；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 三个结论标签尚未创建，**创建标签属于设置变更**，须先获准再由有权限的人执行。未创建前在正文开头写「提案结论：待决／接受／拒绝／暂缓／撤回／被取代」。 |
-| PR 进展 | PR 自身的 Draft／Ready／Merged／Closed | GitHub 原生状态，不另建标签。 |
-| 排期 | Milestone | 记**交付目标**；优先级由 `urgent`／`high`／`medium`／`low` 标签记，两者不能互相代替。 |
+| Issue（含提案） | 开放时用 **Status**；关闭时选 **Close issue as** | 组织已启用 Issue Fields，当前为 GitHub public preview。未显示 Status 时由维护者确认是否启用；在此之前只看 GitHub 原生的开放、关闭及关闭原因，不用标签或正文代填进度。 |
+| PR | **Draft**／**Ready for review**／**Merged**／**Closed** | 以 PR 页面为准。评审是否通过看 GitHub 的评审记录；合并不表示发布，发布另查真实记录。 |
 
-状态字段只表达「现在在哪一步」。标签分三类：分类与分流标签表达性质，优先级标签（`urgent`／`high`／`medium`／`low`）表达优先级，`proposal` 系列只作可选索引——**都不代表决定结果，也不代替正文里的理由**。**提案尤其要把两件事分开：Issue 的 Status 是「这件事走到哪一步」，提案结论是「批准人怎么判的」。**
-
-Type、标签与优先级具体怎么选，见[贡献与交付的开单速查](https://github.com/velapulse/.github/wiki/Contributing#开单速查-type-与-label-怎么选)。
+Issue Type、分类与优先级怎么选，见[贡献与交付的开单速查](https://github.com/velapulse/.github/wiki/Contributing#开单速查-type-与-label-怎么选)。Milestone 记交付目标，不是状态，见[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release#milestone-与版本)。
 
 ## 总览：从提案到上线
 
 ```mermaid
 flowchart LR
-    P["提案 Issue<br/>（按需）"] -->|"批准人接受指定修订后排期"| I["实现 Issue<br/>In progress"]
+    P["提案 Issue<br/>（按需）"] -->|"批准人接受指定修订"| T["Todo<br/>交付尚未开工"]
+    T -->|"实际开工"| I["实现 Issue<br/>In progress"]
     I --> D["Draft PR"]
     D -->|"自审 + 写验证结果"| R["Ready PR"]
     R -->|"CI 通过 + 评审通过"| M["Merged PR"]
@@ -31,10 +28,10 @@ flowchart LR
     Q -->|"是：要跟踪部署"| S["发布单 Issue"]
     S -->|"上线并验证"| V
     V -->|"按验收条件验证"| F
-    F --> C["关闭 Issue"]
+    F --> C["关闭为 Done"]
 ```
 
-关键约束有三条：**批准人接受指定修订后才有排期**；**合并之后仍可能停在待发布**；**验证完成前不关闭 Issue**。
+提案接受后，尚未开工的交付进入 `Todo`，不必等到有 Milestone。**合并不等于发布；本单没有验收完，不关闭为 `Done`。**
 
 合并之后 Issue 要不要继续开着，只看交付类型：
 
@@ -42,69 +39,51 @@ flowchart LR
 - **需要发版本或上线**：原 Issue 保持开着，按[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release#发布验收)的验收要求验证后再关。
 - **需要跟踪部署过程**：另建发布单 Issue 跟踪部署与验证；原需求或缺陷 Issue 同样保持开着，各自按验收条件关闭。
 
-**每条路要留哪些证据、验收什么，只在《质量与发布》定义，本页不重复。** `released` 标签尚未配置，只作**可选索引**，不作为开单或结项前提。分批上线、验证失败和已回退的部分，以**实际版本与验证记录**为准，在发布单或原 Issue 里继续跟踪。
+每条路要留哪些证据、验收什么，统一见《质量与发布》。分批上线、验证失败和已回退的部分，以实际版本与验证记录为准，在发布单或原 Issue 里继续跟踪。
 
 ## 提案的状态
 
 ```mermaid
 flowchart LR
-    A["起草<br/>提案结论：待决"] --> B["指定负责人<br/>@ 评审人并写清要确认什么"]
-    B --> C{"评审意见"}
-    C -->|"需要修改"| B
-    C -->|"通过"| D["批准人记录结论：接受<br/>指明被接受的固定修订"]
-    C -->|"不采纳"| E["提案结论：拒绝<br/>记录理由"]
-    C -->|"补证后再议"| N["提案结论：暂缓<br/>Issue 保持开放"]
-    C -->|"提案人撤回"| W["提案结论：撤回<br/>记录理由"]
-    D --> S["排期：Milestone + Priority"]
-    D --> H["接受但未排期<br/>保持开放"]
-    S --> I["进入实现"]
-    N --> B
-    E --> Z["归档，不删"]
-    W --> Z
+    B["Backlog"] -->|"开始起草或补证"| P["In progress"]
+    P -->|"提交评审"| R["In review"]
+    R -->|"还要修改"| P
+    R -->|"暂缓，保持开放"| B
+    R -->|"接受固定修订，交付尚未开工"| T["Todo"]
+    T -->|"开始交付"| P
+    R -->|"仅交付方案，固定修订已接受且验收"| D["关闭为 Done"]
+    R -->|"拒绝、撤回或被取代"| N["关闭为 Not planned"]
 ```
 
-**提案有两层状态，不要用一个字段覆盖两件事。** Issue 的 **Status** 只表示进度：起草时 `Backlog`，提审后可以是 `In review`，实施中 `In progress`。**提案结论**是批准人怎么判的，记在结论评论与正文开头；标签只作可选索引。提审后 Issue 进度到了 `In review`，提案结论仍然是待决。
+**提案使用同一套 Issue 状态。** 上图的接受、暂缓等是推进或关单的原因，不是额外状态。实际开工后按交付进度走；暂缓则保持开放、回到 `Backlog`，补齐条件后重新提审。关闭条件见[什么时候可以关闭](https://github.com/velapulse/.github/wiki/Workflow-and-Status#什么时候可以关闭)。
 
-| 提案结论 | 谁写 | 含义与后续 |
-| --- | --- | --- |
-| 待决 | 提案人 | 还没出结论。提审后 Issue 进度可为 `In review`，结论仍是待决 |
-| 接受 | 批准人 | 批准人接受了**指定修订**，要写清被接受的固定修订或固定差异。**接受但未排期是合法状态**，不必改写成「暂不排期」，也不必立刻转入实施 |
-| 拒绝 | 批准人 | 方案不成立或不该做。记理由后归档，不删除 |
-| 暂缓 | 批准人 | 方案成立但当前不做，要写清什么条件变化后重新审议。**Issue 保持开放**，补证后重新提审；只有明确不做才归档 |
-| 撤回 | 提案人 | 提案人主动撤回，记理由后归档，不删除 |
-| 被取代 | 批准人 | 链接新提案；原提案的决定与理由保留，不删除 |
-
-被拒绝和暂缓都是正常结果，不是失败。区别在于：拒绝表示方案不成立或不该做；暂缓表示方案成立但当前不做。撤回由提案人主动提出，同样要记录理由。
-
-评审人评论 `Approved` 只是评审意见，**既不等于批准，也不等于执行授权**。提案结论变成「接受」的条件是**批准人亲自留下结论**并指明被接受的固定修订；执行前还要按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#不可逆或对外可见操作的事前审批)取得对具体范围的授权。
+怎样指定负责人、提审和记录决定，见[提案与决策](https://github.com/velapulse/.github/wiki/Proposals)。评审人的 `Approved` 不是批准，接受也不构成[操作授权](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#不可逆或对外可见操作的事前审批)。
 
 ## Issue 的状态
 
 ```mermaid
 flowchart TD
-    B["Backlog<br/>尚未安排（可选）"] -->|"已排期"| T["Todo<br/>已计划未开始"]
-    T -->|"实际动手"| P["In progress"]
+    B["Backlog<br/>尚未决定推进"] -->|"已决定推进"| T["Todo<br/>已决定推进，尚未开工"]
+    B -->|"开始起草或排查"| P["In progress"]
+    T -->|"实际动手"| P
     P -->|"提交评审或提交审核"| R["In review"]
     R -->|"按意见修改，或开始实施"| P
-    R -->|"本单承诺的交付已验收"| D["Done<br/>（会关闭 Issue）"]
+    R -->|"暂缓，保持开放"| B
+    R -->|"本单承诺的交付已验收"| D["关闭为 Done"]
     P -->|"全部工作已验收"| D
 ```
 
-| 状态 | 含义 | 进入条件 | 谁改 |
+| 开放时的 Status | 含义 | 进入条件 | 谁改 |
 | --- | --- | --- | --- |
-| `Backlog` | 记下了，还没排期 | 建单时的默认值；确认短期不做。**重开 Issue 默认回到 `Backlog`**，由有权限的人按实际阶段回填并记录重开原因 | 负责人或维护者 |
-| `Todo` | 已计划，还没开始 | 进了 Milestone 或明确了优先级标签。**指派人员会自动进入 `Todo`，这不等于承诺版本**——`Milestone` 记交付目标，优先级标签记优先级，两者不能互相代替 | 负责人或维护者 |
+| `Backlog` | 已记录，暂不推进 | 建单时的默认值，或决定暂缓。**重开 Issue 默认回到 `Backlog`**，由有权限的人按实际阶段回填并记录重开原因 | 负责人或维护者 |
+| `Todo` | 已决定推进，尚未开工 | 普通 Issue 已明确要做，或提案的固定修订被接受、仍有待开始的交付。无需先确定具体版本或日期；即使 GitHub 因指派人员自动推进，也不代表承诺了交付目标 | 负责人或维护者 |
 | `In progress` | 正在写方案、开发、排查或执行操作 | 实际动手那一刻。**获准但未开工不进 `In progress`** | 负责人 |
 | `In review` | 等别人评审或审核 | 方案提审、修复方案提审、需要审核的操作准备好 | 负责人 |
-| `Done` | 本单承诺的交付已验收 | **选 `Done` 会直接关闭 Issue**，不是一个普通进度标记。进入条件见下方「什么时候可以关闭」 | 负责人或维护者 |
-
-三条容易搞错的规则：
 
 - **`In review` 是等别人，不是自己在改。** 收到意见开始修改时回到 `In progress`，改完再提审。
-- **只交付设计的提案不能只凭「评审通过」就 `Done`。** 条件是指定批准人接受固定修订，且本单承诺的交付（设计文本本身）已验收；后续实现另开 Issue 并互相链接。
-- **关联 PR 可能自动推进状态。** 链接 Draft PR 会把 Issue 推到 `In progress`，链接 Ready PR 或 Draft 转 Ready 会推到 `In review`；状态只向前推进。**唯一的例外是「最后一个已链接的 Ready PR」转回 Draft、关闭未合并或解除链接**，这时 Issue 才从 `In review` 退回 `In progress`——只要还挂着别的 Ready PR，就不会退。**只用 `Refs` 时不能指望自动推进**，要手动改。
+- **关联 PR 可能自动推进状态。** 链接 Draft PR 会把 Issue 推到 `In progress`，链接 Ready PR 或 Draft 转 Ready 会推到 `In review`。由 PR 触发的自动回退只在**最后一个已链接的 Ready PR** 转回 Draft、关闭未合并或解除链接时发生，Issue 从 `In review` 退回 `In progress`；只要还挂着别的 Ready PR，就不会退。**只用 `Refs` 时不能指望自动推进**，要手动改。
 
-GitHub 另有两个状态由关闭原因自动决定，不需要手动维护：关闭为 completed 得到 `Done`，关闭为 not planned 得到 `Not planned`，关闭为 duplicate 得到 `Duplicate`。**关闭原因要选对**——把「暂不排期」的提案按 completed 关掉，它会显示成 `Done`，后来者会误以为已经交付；`Duplicate` 要指向原单。**不要把「分拆出子项」当成验收**：还有未完成子项时原 Issue 保持开着。
+`Done`、`Not planned`、`Duplicate` 是 GitHub 的关闭选项，不是开放期间的进度。进入条件统一在下文定义。
 
 ## PR 的状态
 
@@ -132,19 +111,20 @@ flowchart LR
 
 ## 什么时候可以关闭
 
-关闭 Issue 意味着「这件事的承诺已经兑现」，不是「代码写完了」。**选 `Done` 就是在关闭 Issue**，所以它不能当普通进度标记用。
+在 GitHub 的 **Close issue as** 里选关闭原因：**`Done`**（completed）表示本单承诺的交付已验收，**`Not planned`**（not planned）表示这张单不再交付，**`Duplicate`**（duplicate）表示已由另一张单跟踪。选任何一项都会关闭 Issue，不能拿它当开放状态，也不另贴标签表示关闭原因。
 
-| 情况 | 能不能关 | 依据 |
+| 情况 | 怎么处理 | 依据 |
 | --- | --- | --- |
-| 只需合入、不需要发布或上线 | 能 | PR 已合并，证据已回填 |
-| 需要发布或上线 | **验证完成前不能关** | 底线 5；发布或上线后按原验收条件验证并回填结果 |
-| 只交付设计或提案 | 能 | **指定批准人已接受固定修订，且本单承诺的交付已验收**；后续实现另开 Issue 并互相链接 |
-| 缺陷 | 能 | 修复已上线或已操作完成，按原复现条件验证确认问题消失 |
-| 提案已接受但未排期 | 不能 | 结论已是「接受」但还没排期，保持开放等排期；**不要因为「有结论」就关单** |
-| 提案暂缓 | 不能 | 补证后重新提审；只有明确不做才归档 |
-| 仍有未完成的子项 | 不能 | 拆成子 Issue 或新 Issue 并互相链接，原 Issue 保持开着；**不要把分拆子项当成验收** |
-| 提案被拒绝、撤回或被取代 | 能，按 `Not planned` 关 | 记录理由后归档，不删除；被取代要链接新提案 |
-| 任何**未交付**的事项（范围取消、改走别的 PR、决定不做） | 能，按 `Not planned` 关 | **`Done` 只留给承诺已兑现的单**；未交付却按 completed 关闭会显示成 `Done`，后来者会误以为已交付 |
+| 只需合入、不需要发布或上线 | 关闭为 `Done` | PR 已合并，证据已回填 |
+| 需要发布或上线 | 验证完成前保持开放 | 底线 5；发布或上线后按原验收条件验证并回填结果，再关闭为 `Done` |
+| 只交付设计或提案 | 验收后关闭为 `Done` | **指定批准人已接受固定修订，且本单承诺的交付已验收**；后续实现另开 Issue 并互相链接 |
+| 缺陷 | 验收后关闭为 `Done` | 修复已上线或已操作完成，按原复现条件验证确认问题消失 |
+| 提案已接受但仍有交付 | 保持开放 | 未开工用 `Todo`；已开工按实际进度更新。接受不是验收 |
+| 提案暂缓 | 保持开放，回到 `Backlog` | 补证后重新提审；只有明确不推进才关单 |
+| 仍有未完成的子项 | 保持开放 | 拆成子 Issue 或新 Issue 并互相链接；**分拆子项不算验收** |
+| 提案被拒绝、撤回或被取代 | 关闭为 `Not planned` | 记录理由后归档，不删除；被取代要链接新提案 |
+| 范围取消或本单决定不再交付 | 关闭为 `Not planned` | 记录去向；只是更换交付 PR、原承诺仍有效的，保持开放 |
+| 确认重复 | 关闭为 `Duplicate` | 指向继续跟踪问题的原单 |
 
 PR 与 Issue 的引用写法：
 
@@ -181,9 +161,12 @@ PR 与 Issue 的引用写法：
 
 | 查询串 | 回答什么问题 |
 | --- | --- |
-| `is:issue is:open label:proposal` | 全部在审提案。**标签未创建或没贴标签时查不到**——`proposal` 已在 `.github` 创建并贴在 `#1` 上，实测这条返回 1；没贴标签的提案仍然查不到 |
-| `is:issue is:open type:Task` | 该仓还没建 `proposal` 标签时的兜底：组织治理仓的提案都是 `Task`，再人工看正文开头的「提案结论」。**这只是候选筛选——没设 Type 的提案搜不到，补 Type 之前会漏单**（实测 `deep-code-review` 23 个 Issue 里只有 1 个有 Type） |
-| `is:issue is:open label:proposal -label:proposal/accepted -label:proposal/rejected -label:proposal/not-plan` | 还没出结论的提案（三个结论标签创建后才有意义） |
+| `is:issue label:proposal` | 已标记为提案的 Issue，含开放和已关闭的单。没贴标签的提案不会命中。 |
+| `is:issue is:open label:proposal` | 已标记且仍开放的提案，包括 `Todo`、暂缓等，不等于都在等待评审。`.github` 的 `#1` 已贴此分类标签。 |
+| `is:issue is:open label:proposal status:"In review"` | 已标记、正在等待评审或审核的提案；进度由原生 Status 筛选。 |
+| `is:issue type:Task` | 标签缺失时的候选清单；人工看 `Proposal:` 标题或正文。未设置 Type 的提案也搜不到，须再按标题或正文核对。 |
+
+是否已有批准或拒绝，以 Issue 里的实际决定记录为准；不靠标签或关闭原因反推裁决。
 
 ### 按 Issue Type
 
@@ -207,7 +190,7 @@ PR 与 Issue 的引用写法：
 | 查询串 | 回答什么问题 |
 | --- | --- |
 | `is:issue is:open no:assignee` | 没有负责人的 Issue——球没人接 |
-| `is:issue is:open no:milestone` | 没有排期的 Issue |
+| `is:issue is:open no:milestone` | 未关联交付目标的 Issue，包括已决定推进的 `Todo`；不是状态筛选 |
 
 ### 按 Issue 状态
 
@@ -215,6 +198,7 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 
 | 查询串 | 回答什么问题 |
 | --- | --- |
+| `is:issue is:open status:Todo` | 已决定推进、尚未开工的 Issue |
 | `is:issue is:open status:"In review"` | 正在等别人评审或审核的 Issue |
 | `is:issue is:open category:started` | 进行中的 Issue（`In progress` 与 `In review`） |
 | `is:issue is:open no:status` | 还没设状态的旧 Issue——补状态，或确认该仓是否启用了状态 |
@@ -234,10 +218,10 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 
 | 查询串 | 回答什么问题 |
 | --- | --- |
-| `is:pr is:merged -label:released` | 全部已合并的 PR——`released` 尚未创建时取反等于「全部」（实测 8=8），要靠人工或 Milestone 核对哪些还没上线 |
-| `is:pr is:merged label:<需要发布的标签> -label:released` | 标签方案定下来之后的精确版本 |
+| `is:pr is:merged` | 已合并的 PR。先从 PR 及关联 Issue 确认哪些需要发布，再核对实际发布与验证记录。 |
+| `is:issue is:open type:Task` | 开放的任务候选；人工找独立发布单。没有独立发布单时，到原 Issue 核对。 |
 
-`released` 与拟议的 `needs-release` **都不作为开单或结项前提**；优先级用 `urgent`／`high`／`medium`／`low` 标签（已在 `.github` 创建）。**`label:` 不支持通配符**（实测 `label:P*` 返回 0，而 `label:P1` 有结果），所以前缀式标签族——比如参考材料里用的 `svr/*`——不能用一条查询覆盖：要么逐个列出（`label:svr/api,svr/web`，逗号表示「或」），要么改用一个单一标签。**发布核对用哪种标签方案尚未决定**；创建标签前，先用上面第一条加人工核对，不要直接照抄 `label:svr/*`。
+PR 的 `Merged` 只证明已合入。发布是否完成，以原 Issue 或发布单中的实际版本、覆盖范围和验证结果为准，不用标签表达发布状态；验收口径见[质量与发布](https://github.com/velapulse/.github/wiki/Quality-and-Release#发布验收)。
 
 ### 按优先级
 
@@ -266,8 +250,9 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 | 提案还在讨论，Issue 已是 `Done` | 把「有结论」当成「已交付」，而且选 `Done` 已经把单关了 | 指定批准人接受固定修订、且本单承诺的交付已验收后才可以关 |
 | PR 合并后直接关 Issue | 跳过了发布与生效验证 | 需要发布或上线的保持开着，用 `Refs` 且不建自动关单链接，在原 Issue 或发布单里跟踪 |
 | 长期停在 `In review` | 没人知道在等谁 | 提审时 `@` 具体的人并写清要确认什么；等久了在评论里追问或换人 |
-| 用标签当结论 | 标签只表示状态，不记录理由 | 结论、理由、批准人写在 Issue 评论与正文里 |
-| 把 `-status:Backlog` 当成「已排期清单」 | 它把没有 Status 的旧 Issue 也算进来 | 加 `-no:status`，或先用 `no:status` 把旧单补齐状态 |
+| 用标签同步 Issue 或 PR 的进度、关闭结果、发布进展 | 维护了第二份状态，两个地方可能不一致 | 只改原生状态；提案决定和发布验收留在各自的证据记录里 |
+| 贴优先级标签就把单移到 `Todo` | 优先级只是先后取舍，不代表已决定推进 | 确认要做且尚未开工时才设 `Todo` |
+| 把 `-status:Backlog` 当成「已排期清单」 | 既会捞到无 Status 的单，也不代表关联了交付目标 | 查开放且非积压的单加 `-no:status`；要看交付目标则看 Milestone |
 | 一个 Issue 挂十几个 PR、跨越多个目标 | 范围不可追踪 | 需要单独跟踪范围、依赖、排期或联调进度时拆子 Issue |
 
 [返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)

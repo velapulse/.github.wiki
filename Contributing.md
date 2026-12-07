@@ -1,6 +1,6 @@
 # 贡献与交付
 
-**`v0.2` 候审稿，未生效。** 本页只回答：遇到一件事该走哪个入口、Issue 和 PR 怎么写、证据要留什么、评审责任怎么分。一个 Issue 或 PR 现在该是什么状态、什么时候能关，见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)。本页不改变当前仓库的合并、发布或权限规则。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+本页只回答：遇到一件事该走哪个入口、Issue 和 PR 怎么写、证据要留什么、评审责任怎么分。一个 Issue 或 PR 现在该是什么状态、什么时候能关，见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)。本页不改变当前仓库的合并、发布或权限规则。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 从哪开始
 
@@ -27,24 +27,16 @@
 - **要不要发版不决定 Type。** 修回归需要发 patch 仍是 `Bug`；新增能力需要发版仍是 `Feature`；只有**独立跟踪的发布单或部署单**才是 `Task`。
 - **提案领域不是 Issue Type。** 产品／体验、系统架构／治理、功能设计是提案的**领域**；PR 正文里的缺陷、功能、设计、维护、CI 与发布是**主要类型**。两者都不额外增加 GitHub Issue Type。
 - **分流类标签可与 Type 共存，不决定进度。** `documentation` 是文档，`accessibility` 是无障碍，`question` 是询问或补信息；`good first issue` 表示适合新人，`help wanted` 表示需要协助。
-- **处置类标签不替代记录。** `duplicate` 提示重复，`invalid` 表示报告不成立，`wontfix` 表示决定不处理。贴标签**不会替代**关闭原因、原单链接或决定记录。
+- **已有的处置类标签不作为流程依据。** 仓里即便保留 `duplicate`、`invalid`、`wontfix`，也不靠它们标记状态或推断关闭原因。关闭原因怎么选，见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#什么时候可以关闭)。
 
-提案、优先级与发布：
-
-| 事项 | 怎么记 |
+| 可选索引 | 怎么用 |
 | --- | --- |
-| 这是提案 | `proposal` 只标「这是提案」，不代表结论（已在 `.github` 创建；其他仓按需创建）；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 若启用应互斥，且只反映已记录的结论——**这三个结论标签尚未创建**，创建前在正文**开头**写「提案结论：…」 |
-| 优先级 | 用 `urgent`／`high`／`medium`／`low` 标签（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**）。**这四个标签只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段记工作量，别混用 |
-| 发布 | `released` 和拟议的 `needs-release` **都不作为开单或结项前提**；发布与验证以实际版本与验证记录为准 |
+| `proposal` | 只标记「这是提案」，方便按类别筛选；不表示审到哪一步或是否通过。已在 `.github` 创建，不要求每仓创建。 |
+| `urgent`／`high`／`medium`／`low` | 四档只表示优先级，不表示进度、裁决或工作量；组织另有 `Effort` 字段记工作量。已在 `.github` 创建；其他仓按需申请，创建标签属于设置变更。 |
 
-**没权限或没看到控件就正常提交。** 在正文**开头按需分行**写清下面四件事，由有权限的维护者补上字段与标签。**每项各占一行，只写用得上的那几项，不要让几项都挤在「首行」**（普通缺陷单只写「性质」和「进度」）：
+**没权限或没看到控件就正常提交。** 在正文开头按需说明性质（缺陷、功能、任务或提案领域）和优先级，由有权限的维护者补 Type 或相应分类、优先级标签。进度和关闭原因只按[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)管理；提案的实际决定按[提案与决策](https://github.com/velapulse/.github/wiki/Proposals)留痕，不另填状态。
 
-- **性质**：缺陷／功能／任务，属于哪个提案领域。
-- **进度**：现在走到哪一步，对应 Issue 的 Status。
-- **优先级**：`urgent`／`high`／`medium`／`low` 之一。
-- **提案结论**：待决／接受／拒绝／暂缓／撤回／被取代——只有提案需要。
-
-**Bot 只对明确标题追加仓库已有的分类标签**（`bug`、`enhancement`、`documentation`、`question`），不代设 Type、优先级或任何决定，见[审查与打标](https://github.com/velapulse/.github/wiki/Review-Bot#边界)。
+**Bot 只对明确标题追加仓库已有的分类标签**（`bug`、`enhancement`、`documentation`、`question`），具体写入边界见[审查与打标](https://github.com/velapulse/.github/wiki/Review-Bot#边界)。
 
 ## Issue 怎么写
 

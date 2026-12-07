@@ -1,6 +1,6 @@
 # 提案与决策
 
-**`v0.2` 候审稿，未生效。** 本页只回答：什么时候该写提案、一份提案长什么样、谁来评审和裁决、决定怎么留痕、例外怎么管。提案获准只代表允许按批准范围推进，不代表代码已合并、规则已生效或版本已发布。本轮审议见 [组织治理提案 #1](https://github.com/velapulse/.github/issues/1)。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+本页只回答：什么时候该写提案、一份提案长什么样、谁来评审和裁决、决定怎么留痕、例外怎么管。提案获准只代表允许按批准范围推进，不代表代码已合并、规则已生效或版本已发布。本轮审议见 [组织治理提案 #1](https://github.com/velapulse/.github/issues/1)。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 什么时候写提案
 
@@ -121,8 +121,8 @@
 
 1. **准备评审。** 指定负责人，定向邀请受影响仓维护者或适合的审查人。
 2. **收口分歧。** 相关仓确认、阻塞项解决后，批准人裁决剩余分歧并记录理由。未收到受影响仓确认、仍有未解阻塞意见，或没有可履职的批准人时，补证、缩小范围后重审，或暂缓。
-3. **记录决定。** 由批准人在 Issue 明确接受、拒绝或暂缓；提案人可撤回并说明原因。**接受要写清被接受的固定修订或固定差异**；接受但未排期是合法状态，不必改写成「暂不排期」或直接转入实施。**拒绝要记理由**；**暂缓的 Issue 保持开放**，补证后重新提审，只有明确不做才归档；**被取代要链接新提案并保留原决定**。正文回填结论和原评论链接。
-4. **验证交付。** 按[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)推进到关闭，回填 PR、检查、实际发布或生效证据。非本案范围和未完成项说明另行安排。
+3. **记录决定。** 由批准人在 Issue 评论中明确接受、拒绝或暂缓；提案人可以撤回并说明原因。接受要写明固定修订或固定差异；拒绝要写理由；暂缓要写什么条件满足后再议；被取代由批准人记录并链接新提案，保留原决定。把已有决定和评论链接回填到正文，不另设需要维护的「提案结论」状态栏，也不为尚无决定的单填「待决」。
+4. **推进并验证交付。** 按[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status)更新同一个 Issue 的原生状态或关闭原因，回填 PR、检查、实际发布或生效证据。非本案范围和未完成项说明另行安排。
 
 一个 Issue 可以关联数个小 PR；只有依赖、排期或验收独立时才拆子 Issue。
 
@@ -154,7 +154,7 @@ Issue 保存讨论和决定；组织 Wiki 保存共用规则，各仓 Wiki 保�
 ## 参考与取舍
 
 - [Pulse 仓库治理 #545](https://github.com/Luo-root/pulse/issues/545)：本组织自己的治理先例，提案字段与裁决记录的写法以它为基线。
-- [XEngineer 产品设计规范](https://github.com/1024XEngineer/XEngineer/wiki/01-%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83)与[过程管理规范](https://github.com/1024XEngineer/XEngineer/wiki/03-GitHub-%E8%BF%87%E7%A8%8B%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83)：沿用明确不做项、正反例、提案状态与被拒是正常结果；不照搬教学角色、固定周期与文档归属。
+- [XEngineer 产品设计规范](https://github.com/1024XEngineer/XEngineer/wiki/01-%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83)与[过程管理规范](https://github.com/1024XEngineer/XEngineer/wiki/03-GitHub-%E8%BF%87%E7%A8%8B%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83)：沿用明确不做项、正反例和提案决定留痕；被拒是正常结果。不照搬教学角色、固定周期与文档归属。
 - [LAS Proposal 写法与评审](https://las-wiki.qiniu.io/%E6%8C%87%E5%8D%97/Proposal-%E5%86%99%E6%B3%95%E4%B8%8E%E8%AF%84%E5%AE%A1/)与[Proposal、Issue 和 PR 使用指南](https://las-wiki.qiniu.io/%E6%8C%87%E5%8D%97/Proposal-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/)：沿用定向邀请、结论回填、实质变更重审、增量评审、合并与发布分开；不照搬内部审批岗位、QA／SRE 角色与生产值班流程。
 
 [返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)

@@ -1,6 +1,6 @@
 # 仓库接入与各仓 Wiki
 
-**`v0.2` 候审稿，未生效。** 本页只回答：各仓自己的 Wiki 要写什么、新仓和迁入仓按什么顺序接入。组织共用规则在[组织 Wiki](https://github.com/velapulse/.github/wiki/Home)；谁批准、谁执行设置，见[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)。本页不统一源码目录或技术栈。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+本页只回答：各仓自己的 Wiki 要写什么、新仓和迁入仓按什么顺序接入。组织共用规则在[组织 Wiki](https://github.com/velapulse/.github/wiki/Home)；谁批准、谁执行设置，见[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)。本页不统一源码目录或技术栈。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
 
 ## 各仓 Wiki 的最小内容
 
@@ -32,7 +32,7 @@ Wiki 有独立修订历史，**不能依赖主仓的 PR 保护**——改 Wiki �
 
 1. **盘点。** 记录现有用户入口、维护权限、对外依赖、默认分支、检查、发布、文档、旧地址和 App 安装。迁移已有仓前，确定各项验收人及回退方式。
 2. **建立本仓入口。** 先写 Wiki 首页及本仓独有做法，再从 README 或贡献入口链接。验证参与者能找到模板、检查命令和现行发布规则；确认至少一条确实有人接收的私下安全报告渠道，再予以公布。
-3. **验证再调整规则。** 用本仓样本验收同仓／fork 检查和失败反例，再决定新增哪些门禁。先试本地模板；只有核实适用范围、仓库覆盖和标签后，才单独评审组织默认模板。**公开 `.github` 的 Wiki 页面不会自动下发模板、标签、CI 或 Ruleset。**
+3. **验证再调整规则。** 用本仓样本验收同仓／fork 检查和失败反例，再决定新增哪些门禁。先试本地模板；只有核实适用范围、仓库覆盖和标签后，才单独评审组织默认模板。**公开 `.github` 的 Wiki 页面不会自动下发模板、标签、CI 或 Ruleset。** 但其主仓中的标准 `SECURITY.md` 属于 [GitHub 默认社区文件](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)，没有自有安全策略的仓会继承。仅在 `.github` 做试点时，不创建该默认文件，也不用空文件占位；本仓可在 README 链接已验证的私下报告入口。
 4. **按项目验证兼容。** 迁入不等于改 API、改导入路径或发版。比如 Pulse 要独立核对旧 Go 模块地址的冷缓存消费、下游兼容、既有必需检查和站点链接。成功与否各按实测记账，不拿另一个仓的绿灯代替。
 5. **逐仓复盘。** 更新各仓 Wiki 的生效状态，列出延期项。Bot 另走[逐仓准入与验收](https://github.com/velapulse/.github/wiki/Review-Bot)，不能因仓已迁入或 App 已安装就宣告上线。
 
