@@ -8,10 +8,10 @@
 | --- | --- | --- |
 | Issue 进展 | Issue 的 **Status** 字段 | 组织已启用 Issue Fields；例如 `#1`、`#31` 当前显示 `status=Backlog`、`type=Task`。Issue 状态目前是 GitHub public preview，行为可能变化。各仓若未显示该字段，由该仓维护者确认是否启用；未启用前在正文开头写「状态：…」代替。 |
 | Issue 类型 | Issue 的 **Type** 字段 | 组织已启用 `Bug`／`Feature`／`Task`。没有 Type 时在正文开头写清性质，不妨碍提交。 |
-| Issue 优先级 | Issue 的 **Priority** 字段 | 组织原生单选字段（`Urgent`／`High`／`Medium`／`Low`），已置顶；**不另设 `priority/*` 标签**。该字段可见性为 `ORG_ONLY`，按它筛选的注意事项见下方「按优先级（自定义字段）」。 |
+| Issue 优先级 | `urgent`／`high`／`medium`／`low` 标签 | 组织统一用这四个标签记优先级（尚未创建；**创建标签属于设置变更**，须先获准再由有权限的人执行）。**它们只表示优先级**，不表示进度、结论或工作量。原生 `Priority` 字段存在但不再作为载体，原因与实测见下方「按优先级」。 |
 | 提案结论 | 批准人的结论评论与正文开头 | `proposal` 系列标签只作可选索引，尚未创建；**创建标签属于设置变更**，须先获准再由有权限的人执行。未创建前在正文开头写「提案结论：待决／接受／拒绝／暂缓／撤回／被取代」。 |
 | PR 进展 | PR 自身的 Draft／Ready／Merged／Closed | GitHub 原生状态，不另建标签。 |
-| 排期 | Milestone | 记**交付目标**；优先级由 `Priority` 字段记，两者不能互相代替。 |
+| 排期 | Milestone | 记**交付目标**；优先级由 `urgent`／`high`／`medium`／`low` 标签记，两者不能互相代替。 |
 
 状态字段与标签只表达「现在在哪一步」，不代表决定结果，也不代替正文里的理由。**提案尤其要把两件事分开：Issue 的 Status 是「这件事走到哪一步」，提案结论是「批准人怎么判的」。**
 
@@ -93,7 +93,7 @@ flowchart TD
 | 状态 | 含义 | 进入条件 | 谁改 |
 | --- | --- | --- | --- |
 | `Backlog` | 记下了，还没排期 | 建单时的默认值；确认短期不做。**重开 Issue 默认回到 `Backlog`**，由有权限的人按实际阶段回填并记录重开原因 | 负责人或维护者 |
-| `Todo` | 已计划，还没开始 | 进了 Milestone 或明确了 `Priority`。**指派人员会自动进入 `Todo`，这不等于承诺版本**——`Milestone` 记交付目标，`Priority` 记优先级，两者不能互相代替 | 负责人或维护者 |
+| `Todo` | 已计划，还没开始 | 进了 Milestone 或明确了优先级标签。**指派人员会自动进入 `Todo`，这不等于承诺版本**——`Milestone` 记交付目标，优先级标签记优先级，两者不能互相代替 | 负责人或维护者 |
 | `In progress` | 正在写方案、开发、排查或执行操作 | 实际动手那一刻。**获准但未开工不进 `In progress`** | 负责人 |
 | `In review` | 等别人评审或审核 | 方案提审、修复方案提审、需要审核的操作准备好 | 负责人 |
 | `Done` | 本单承诺的交付已验收 | **选 `Done` 会直接关闭 Issue**，不是一个普通进度标记。进入条件见下方「什么时候可以关闭」 | 负责人或维护者 |
@@ -158,7 +158,7 @@ PR 与 Issue 的引用写法：
 
 **`updated:` 统计任意更新**（评论、改标签、改状态都算），**不等于进入评审的时间**；要判断「有没有实质讨论」得人工看。
 
-**网页筛选框与 REST 搜索 API 不是同一套实现。** 本页的查询串以仓库 Issues／Pull requests 页面的搜索框为准；交给 REST 搜索 API（`GET /search/issues`、`gh api search/issues`）时个别语法结果不同——`type:` 的 `OR` 组合网页可用、REST 返回 0（见「按 Issue Type」），`field.` 自定义字段网页登录视图按值生效、REST 结果不可信（见「按优先级（自定义字段）」）。**写脚本取数时按 REST 的实际结果为准并注明是在哪一侧取的数，`field.` 这类自定义字段查询不要用 REST。**
+**网页筛选框与 REST 搜索 API 不是同一套实现。** 本页的查询串以仓库 Issues／Pull requests 页面的搜索框为准；交给 REST 搜索 API（`GET /search/issues`、`gh api search/issues`）时个别语法结果不同——`type:` 的 `OR` 组合网页可用、REST 返回 0（见「按 Issue Type」），`field.` 自定义字段网页登录视图按值生效、REST 结果不可信（见「按优先级」）。**写脚本取数时按 REST 的实际结果为准并注明是在哪一侧取的数，`field.` 这类自定义字段查询不要用 REST。**
 
 ### 我自己的待办
 
@@ -237,17 +237,27 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 | `is:pr is:merged -label:released` | 全部已合并的 PR——`released` 尚未创建时取反等于「全部」（实测 8=8），要靠人工或 Milestone 核对哪些还没上线 |
 | `is:pr is:merged label:<需要发布的标签> -label:released` | 标签方案定下来之后的精确版本 |
 
-`released` 与拟议的 `needs-release` **都不作为开单或结项前提**；`priority/*` 不再计划创建，优先级用原生 `Priority` 字段。**`label:` 不支持通配符**（实测 `label:P*` 返回 0，而 `label:P1` 有结果），所以前缀式标签族——比如参考材料里用的 `svr/*`——不能用一条查询覆盖：要么逐个列出（`label:svr/api,svr/web`，逗号表示「或」），要么改用一个单一标签。**发布核对用哪种标签方案尚未决定**；创建标签前，先用上面第一条加人工核对，不要直接照抄 `label:svr/*`。
+`released` 与拟议的 `needs-release` **都不作为开单或结项前提**；优先级用 `urgent`／`high`／`medium`／`low` 标签（尚未创建）。**`label:` 不支持通配符**（实测 `label:P*` 返回 0，而 `label:P1` 有结果），所以前缀式标签族——比如参考材料里用的 `svr/*`——不能用一条查询覆盖：要么逐个列出（`label:svr/api,svr/web`，逗号表示「或」），要么改用一个单一标签。**发布核对用哪种标签方案尚未决定**；创建标签前，先用上面第一条加人工核对，不要直接照抄 `label:svr/*`。
 
-### 按优先级（自定义字段）
+### 按优先级
 
-官方语法是 `field.<字段名>:<值>`，例如 `field.priority:high`、`field.priority:high,medium`（逗号表示「或」）、`field."target date":>=2026-03-01`。**本组织可以用它在网页筛选框里按优先级筛单，但只能用网页、不能用 REST 搜索 API。**
+**优先级用 `urgent`／`high`／`medium`／`low` 四个标签记录**（尚未创建；创建标签属于设置变更，须先获准再由有权限的人执行）。这四个标签**只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段（High／Medium／Low）记工作量，别混用。
 
-- **组织成员登录后的网页视图按值生效**：在 `velapulse/.github` 的 Issues 页面搜索框查 `is:issue field.priority:High`，只返回 `Priority`=High 的 `#2`，同时排除了 Low 的 `#3`、Urgent 的 `#5` 和未设值的 `#4`。Issue 列表项上直接显示 `Priority` 徽标，Issue 的 `Fields` 面板也可以直接选值。值的写法按选项名写（`Urgent`／`High`／`Medium`／`Low`）；维护者在登录视图实测各取值查询均正常，全小写写法未验证。
-- **匿名公开视图查不到**：`Priority` 字段可见性是 `ORG_ONLY`，匿名视图下 Issue 页面与列表都不显示该字段，搜索框查 `is:issue field.priority:high` 返回 **0 条**。这条查询只在组织成员登录时可用。
-- **REST 搜索 API 的结果不可信，不要用它取数**：`GET /search/issues`（`gh api search/issues`）对同一条 `field.priority:high` 两次实测结果不同（先返回 4 条，后返回全部 5 条），`high,medium` 先返回 0、后返回根本没有 `Priority` 的 `#1`，`low`／`urgent`／`medium` 一直返回 0。写脚本时不要依赖它。
-- **筛选侧栏和排序菜单都没有优先级入口**：Issues 页面左侧筛选只有 Author／Labels／Projects／Milestones／Assignees／Types，排序菜单只有 Created on／Last updated／Total comments／Best match／Reactions。按优先级筛单只能靠搜索框这条查询。
-- `field:Priority`（只写字段名不写值）在 REST 侧被忽略，返回全部 Issue；`priority:High` 不是有效写法，返回 0。
+| 查询串 | 回答什么问题 |
+| --- | --- |
+| `is:issue is:open label:high` | 优先级为 high 的在办单 |
+| `is:issue is:open label:high,urgent` | 优先级为 high 或 urgent 的在办单（逗号表示「或」） |
+
+日常筛选直接在 Issues 页面左侧的 Labels 里点选，不用记查询串。**`label:` 不支持通配符**，所以多值要逐个列出并用逗号连接，不能写 `label:priority/*` 这类前缀族。
+
+**为什么不用原生 `Priority` 字段**（2026-12-07 实测）：
+
+- 字段可见性是 `ORG_ONLY`：匿名公开视图下 Issue 页面与列表都不显示该字段，搜索返回 0 条。
+- **Issues 页面没有优先级筛选入口**：左侧筛选只有 Author／Labels／Projects／Milestones／Assignees／Types，排序菜单只有 Created on／Last updated／Total comments／Best match／Reactions。要筛只能手打 `field.priority:<值>`。
+- 组织成员登录视图下手打查询是准确的（`field.priority:High` 只返回 `Priority`=High 的单），但每次都要打字，可用性明显低于标签。
+- **REST 搜索 API（`GET /search/issues`）对 `field.` 的结果不可信**：同一条 `field.priority:high` 两次实测结果不同（先 4 条，后全部 5 条），`high,medium` 甚至返回没有该字段值的单。脚本取数不要用它。
+
+`deep-code-review` 已有 `P1`／`P2`／`P3` 标签。接入时由该仓决定是映射到组织四档还是记为例外，组织规则不替它决定；映射或例外都记在该仓 Wiki 与议题里。
 
 ## 常见误用
 

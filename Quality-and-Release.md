@@ -41,7 +41,7 @@
 
 ## Milestone 与版本
 
-VelaPulse 不设固定周期，但**用 Milestone 绑定版本**：一个 Milestone 对应一个要交付的版本或一个明确的阶段目标，例如 `v1.0.0`。没有版本承诺的长期积压工作不进 Milestone，留在 `Backlog`。优先级用组织原生 `Priority` 字段（`Urgent`／`High`／`Medium`／`Low`），不另设 `priority/*` 标签；**Milestone 记交付目标，`Priority` 记优先级，两者不能互相代替。**
+VelaPulse 不设固定周期，但**用 Milestone 绑定版本**：一个 Milestone 对应一个要交付的版本或一个明确的阶段目标，例如 `v1.0.0`。没有版本承诺的长期积压工作不进 Milestone，留在 `Backlog`。优先级用 `urgent`／`high`／`medium`／`low` 标签（尚未创建）；**Milestone 记交付目标，优先级标签记优先级，两者不能互相代替。**
 
 | 判断 | 判据 |
 | --- | --- |
