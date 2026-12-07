@@ -1,90 +1,70 @@
 # 权限与门禁执行
 
-本页是基础层：定义谁批准、谁执行、权限不够怎么办、不可逆操作怎么审批、例外怎么记。某个仓当前实际生效了哪些规则，要去 GitHub 设置里看，本页不替代它。[返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
+组织 Owner 负责组织权限、App 安装和恢复；仓库维护者负责本仓实施、验收与记录。
 
 ## 批准与执行分开
 
-组织 Owner 负责组织权限、安装和恢复；本仓维护者负责组织本仓实施、准备证据和记录生效状态。
-
-**维护职责不等于 GitHub 设置权限；有设置权限也不等于已获治理批准。** 变更议题要分别记录批准人账号和实际执行账号，两者可以由同一个人承担，但记录必须分开写——这样事后能分清「谁决定这么做」和「谁动了设置」。
-
-**评审同意不等于执行授权。** 评审人或审核人在 Issue 里评论 `Approved`、点赞、口头同意，或由他人转述，都只是评审意见。执行前必须有**被点名的批准人对具体范围的授权**：谁执行、对哪一段范围、可以做哪几步。授权只覆盖写明的范围；范围或步骤变了要重新取得授权，不要按原授权执行已经变了的操作。
+变更 Issue 分别记录批准人和实际执行账号。按[提案与决策](https://github.com/velapulse/.github/wiki/Proposals#审议与裁决)确定批准层级。评审意见 `Approved` 不构成操作授权；需要审批的操作，由指定批准人在 Issue 明确授权给谁、影响哪些对象、可执行哪些步骤。
 
 ## 权限矩阵
 
-执行前先核对目标仓／分支上已经生效的组织和仓库规则，再按批准范围修改。**不要凭角色名推断权限，下表最后一列给出了确认方式。**
+执行前核对目标仓和分支上适用的组织、仓库规则及账号权限。
 
-| 要改的设置 | 谁来执行 | 怎么确认 |
+| 设置 | 执行权限 | 核对入口 |
 | --- | --- | --- |
-| 仓库 Ruleset 或经典分支保护 | 仓库 `Admin`，或具备 `edit repository rules` 权限的自定义角色持有人。**仅有内置 `Maintain` 不够**；由维护者找具备权限的人执行，不为一次操作扩大权限。 | 见 [Ruleset 权限](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)与[经典分支保护权限](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)；以该仓 Settings → Rules 实际显示为准。 |
-| 组织级 Ruleset | 先确认 GitHub 套餐支持。组织 Owner 执行；管理已有规则也可由持有 `Manage organization ref update rules and rulesets` 的授权账号执行。**仓库 `Admin` 不自动拥有此权限。** | 见[创建](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)与[管理](https://docs.github.com/en/organizations/managing-organization-settings/managing-rulesets-for-repositories-in-your-organization)。 |
-| 仓库标签、Issue／PR 模板、Milestone | 具备该仓相应写权限的角色 | 以该仓实际成员权限为准；不确定时由仓库 `Admin` 核对。 |
-| 组织成员、团队权限、App 安装范围 | 组织 Owner | 组织 Settings → People／Applications。 |
-| 公开仓 Wiki 写权限 | 默认仅协作者可编辑，应保持此限制 | 仓库 Settings → Features → Wikis。 |
-| 线上服务配置与部署 | 具备该环境权限的人 | 按该服务的部署方式确认；本 Wiki 不记录凭据。 |
+| 仓库 Ruleset 或经典分支保护 | 仓库 `Admin` 或具备 `edit repository rules` 的自定义角色；内置 `Maintain` 不具备此权限。 | 仓库 Settings → Rules；见 [Ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)与[分支保护](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)文档。 |
+| 组织级 Ruleset | 先确认套餐支持。组织 Owner 执行；管理已有规则也可由具备 `Manage organization ref update rules and rulesets` 权限的账号执行。 | 组织 Settings；见[创建](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)和[管理](https://docs.github.com/en/organizations/managing-organization-settings/managing-rulesets-for-repositories-in-your-organization)文档。 |
+| 标签、Issue／PR 模板、Milestone | 具备该仓相应写权限的角色。 | 仓库实际权限；不确定时由仓库 `Admin` 核对。 |
+| 组织成员、团队权限、App 安装范围 | 组织 Owner。 | 组织 Settings → People／Applications。 |
+| 公开仓 Wiki 写权限 | 仅限协作者。 | 仓库 Settings → Features → Wikis。 |
+| 线上服务配置与部署 | 具备对应环境权限的账号。 | 对应服务的部署和权限系统。 |
 
 ## 变更记录要写什么
 
-每一次设置变更，在议题里留下五项：
+每次设置变更在 Issue 记录：
 
-1. **批准人账号与批准日期**，链接到批准结论所在评论。
-2. **实际执行账号与执行日期。**
-3. **改了什么**：规则名、目标分支或目标仓、生效范围。
-4. **验证证据**：按底线 4 做的正反验证链接。
-5. **未验项与回退方式**：哪些还没验、怎么撤。
+1. 批准人账号、批准日期、批准结论和授权评论链接。
+2. 实际执行账号和执行日期。
+3. 变更前后对比、规则名、目标仓或分支和影响范围。
+4. [正反验证证据](https://github.com/velapulse/.github/wiki/Home#六条底线)。
+5. 未验证项及回退方式。
 
-配置启用后就可能拦截合并；尚无正反验证结果时，记为「已启用、待验收」，不结项。
+已经启用但未完成正反验证的门禁记为「已启用、待验收」，不结项。
 
 ## 不可逆或对外可见操作的事前审批
 
-有些操作一旦执行就很难收回，或者会立刻对外可见。这类操作**先审后做**，不能先做再补记录。
+以下操作须先取得执行授权：
 
-算作此类操作的：
+- 发布或上线：tag、Release、部署、官网更新。
+- 删除不可重建的数据、已推送的历史、被依赖的分支或产物。清理自己的功能分支和可重建的过期构建产物属于日常维护。
+- 变更组织或仓库设置：Ruleset、分支保护、标签、模板、可见性、成员权限。
+- 调整 App 安装范围、Bot 准入仓或线上服务配置。
 
-- 发布或上线（tag、Release、部署、官网更新）。
-- 删除不可重建的东西：已发布的数据、已推送的历史、他人依赖的分支或产物。清理自己的功能分支、过期构建产物这类可重建的日常清理不需要审批。
-- 改 GitHub 组织或仓库设置：Ruleset、分支保护、标签、模板、可见性、成员权限。
-- 扩大或缩小 App 安装范围、调整 Bot 准入仓。
-- 改线上服务配置。
-
-**把敏感信息带到公开页面不属于可审批的操作**，按底线 6 直接不做：先脱敏，没有「批准后可以贴」这一档。
-
-流程：
-
-1. **执行前建或关联 Issue**，正文写清：原因、影响范围、执行步骤、验证方式、回退方式。
-2. **需要审核的转为 `In review`。** 审核人评论 `Approved` 只是评审意见，不构成执行授权。
-3. **取得点名授权后才能执行。** 由该操作批准层级上的批准人，在该 Issue 里点名授权：谁执行、哪一段范围、可以做哪几步。口头同意、点赞、他人转述都不算。
-4. **步骤或范围有变化时，更新正文并重新取得授权。** 不要按原授权执行已经变了的操作；**增量变更跨越批准层级时另开组织议题**——例如单仓方案在实施中要新增跨仓 App 权限，这已经超出该仓维护者的批准范围，不能在原单里顺带扩大。
-5. **执行后回填实际结果**：实际改了什么、影响多少、前后对比、生效证据。
-6. **证据先脱敏**：截图、diff、查询结果、日志里含凭据、用户或客户数据的部分先处理掉再贴。
+1. **准备方案。** 建立或关联 Issue，写清原因、影响范围、操作步骤、验证方式和回退方式。
+2. **提交审核。** 转为 `In review`，由指定批准人本人在 Issue 点名给出执行授权。
+3. **按范围执行。** 范围或步骤变更时先更新正文、重新取得授权；跨批准层级的变更另开组织议题。
+4. **回填验收。** 核对实际影响并补齐变更记录；截图、差异和日志先脱敏再公开。
 
 ## 例外与回退
 
-例外记录六项：**原因、适用仓与阶段、负责人、补偿措施、复查时点或退出条件、决定 Issue 链接**。
+记录原因、适用仓与阶段、负责人、补偿措施、复查时点或退出条件、决定 Issue 链接。到期仍需要时重新审议。计划内或长期例外涉及上述操作时，按事前审批执行。
 
-- 到期仍需要时重新审议，不默认续期。
-- 紧急恢复后补齐批准、操作及解除记录；紧急恢复不能把临时绕过变成日常流程。
-- Wiki 回退使用可追溯的修订；若运行配置已改，另由具备权限的执行人回退，不能只改文字。
-- 例外（计划内或长期的偏离）涉及不可逆或对外可见操作的，仍走上面的事前审批。**正在发生的真实事故走下一节的应急预授权**，不在此列——两者的区别是「有没有预先写清谁可以做哪些限时动作」。
+Wiki 回退保留可追溯修订；运行配置由具备对应权限的人另行恢复。
 
 ## 紧急恢复
 
-出问题时先恢复，再补记录。**应急例外只适用于正在发生的真实事故**：线上或 CI 正在阻断正常交付，且等待批准会造成持续损失。例行调整、想省事、期限没到都不算事故，不走这里，按上面的事前审批。
+线上或 CI 已阻断正常交付，且等待审批会造成持续损失时，可按事前记录的应急预授权先恢复。预授权须明确：
 
-三件事必须先写清，缺一件就不能算应急：
-
-| 要写清 | 要求 |
+| 内容 | 要求 |
 | --- | --- |
-| 谁可以执行（按动作类型预授权） | GitHub 侧动作（临时放宽门禁、暂停 Bot 写入）由具备该仓对应 GitHub 权限的人执行；生产侧动作（回退版本、改线上配置、关闭对外入口）由**具备该环境权限**的人执行——**生产操作核对的是环境权限，不是 GitHub 角色**。没有权限的人不为一次恢复扩大权限，先找具备权限的人；执行账号事后记进议题。 |
-| 哪些临时动作可以先做 | 只限先止血且收得回来的动作：回退到上一个可用版本或配置、临时放宽某条门禁、暂停 Bot 写入、临时关闭对外入口。**不可逆或收不回来的动作不在此列**（删除已发布数据、改写已推送历史、扩大 App 安装范围），仍走上面的事前审批。 |
-| 什么时候解除、谁恢复原配置 | 每个临时动作都要写解除条件或时点，例如下一个绿色发布、故障确认结束后 24 小时内，并**指定负责恢复原配置的人**。到期仍在用，按例外重新审议，不默认续期。 |
+| 执行人 | 按动作类型授权。GitHub 操作由具备目标仓对应权限的人执行；生产操作核对实际环境权限。 |
+| 临时动作 | 限于必要且可撤销的措施：回退到可用版本或配置、临时放宽门禁、暂停 Bot 写入、暂时关闭对外入口。删除数据、改写已推送历史、扩大 App 范围等仍走事前审批。 |
+| 恢复条件与责任人 | 指明何时解除，以及由谁恢复原配置。达到期限后仍需保留的，按例外重新审议。 |
 
-恢复后补齐四项：批准人、实际操作、验证方式、解除方式。**紧急恢复不能把临时绕过变成日常流程。**
+恢复后在 Issue 补齐批准人、实际操作及执行账号、验证方式和解除记录。
 
 ## 权限不够怎么办
 
-- **找具备权限的人执行**，在议题里记录执行账号。不要为了做一次操作给自己或他人扩大权限。
-- **有权限也不跳过批准。** 能改设置不等于可以自行决定改。
-- **确实需要长期权限时**，按组织提案流程申请，写清范围、期限和回收条件。
+单次操作由已有权限的人执行，在 Issue 记录实际账号。需要长期权限时走组织提案，明确范围、期限和回收条件。
 
 [返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
