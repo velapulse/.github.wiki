@@ -66,7 +66,7 @@
 
 - **网页筛选框和 REST 搜索 API 的结果可能不同。** 本页与《流程与状态》的查询串都在仓库 Issues／PR 页面搜索框验证过；`GET /search/issues` 对个别语法结果不同（`type:` 的 `OR` 组合网页返回 3、REST 返回 0）。脚本取数时按 REST 的实际结果为准，并注明取数方式。
 - **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。**没设 Type 的单搜不到**，所以 `type:Task` 兜底会漏单。
-- **`field.<字段名>:<值>` 查自定义字段，但本组织的字段是 `ORG_ONLY`。** 官方语法是 `field.priority:high`、`field.priority:high,medium`；实测匿名网页视图返回 0，登录态 REST 返回的结果与真实字段值对不上（`field.priority:high` 把 Low、Urgent 和未设值的单都返回了）。按优先级取数前先确认当前身份看不看得到该字段，别把它写进脚本。
+- **`field.<字段名>:<值>` 查自定义字段，但本组织的字段是 `ORG_ONLY`，只在组织成员登录的网页视图里可用。** 官方语法是 `field.priority:high`、`field.priority:high,medium`；实测登录网页视图按值生效（`field.priority:High` 只返回 `Priority`=High 的单），匿名视图返回 0，**REST 搜索 API 的结果不可信**（同一查询两次实测结果不同，还会返回没有该字段值的单）。按优先级取数时用网页筛选框，不要用 REST 写脚本。
 - **`label:` 不支持通配符**，前缀式标签族要逐个列出或改用单一标签。
 - **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。`-label:released` 在标签未创建时等于「全部」。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
 - **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）；`In review` 超期要从时间线读本轮进入 `In review` 的时间戳。

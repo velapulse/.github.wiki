@@ -158,7 +158,7 @@ PR 与 Issue 的引用写法：
 
 **`updated:` 统计任意更新**（评论、改标签、改状态都算），**不等于进入评审的时间**；要判断「有没有实质讨论」得人工看。
 
-**网页筛选框与 REST 搜索 API 不是同一套实现。** 本页查询串都在仓库 Issues／Pull requests 页面的搜索框里验证过；同样的串交给 REST 搜索 API（`GET /search/issues`、`gh api search/issues`）时，个别语法结果不同——`type:` 的 `OR` 组合网页可用、REST 返回 0（见「按 Issue Type」），`field.` 自定义字段两边都对不上真实值（见「按优先级（自定义字段）」）。**流程约定以网页筛选框为准；写脚本取数时按 REST 的实际结果为准，并注明是在哪一侧取的数。** 下面的实测数字都标了是在哪一侧测的。
+**网页筛选框与 REST 搜索 API 不是同一套实现。** 本页的查询串以仓库 Issues／Pull requests 页面的搜索框为准；交给 REST 搜索 API（`GET /search/issues`、`gh api search/issues`）时个别语法结果不同——`type:` 的 `OR` 组合网页可用、REST 返回 0（见「按 Issue Type」），`field.` 自定义字段网页登录视图按值生效、REST 结果不可信（见「按优先级（自定义字段）」）。**写脚本取数时按 REST 的实际结果为准并注明是在哪一侧取的数，`field.` 这类自定义字段查询不要用 REST。**
 
 ### 我自己的待办
 
@@ -241,13 +241,13 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 
 ### 按优先级（自定义字段）
 
-官方语法是 `field.<字段名>:<值>`，例如 `field.priority:high`、`field.priority:high,medium`（逗号表示「或」）、`field."target date":>=2026-03-01`。**但本组织现在不能靠查询串按优先级筛单**，实测如下：
+官方语法是 `field.<字段名>:<值>`，例如 `field.priority:high`、`field.priority:high,medium`（逗号表示「或」）、`field."target date":>=2026-03-01`。**本组织可以用它在网页筛选框里按优先级筛单，但只能用网页、不能用 REST 搜索 API。**
 
-- 本组织 `Priority` 字段的可见性是 `ORG_ONLY`：匿名公开视图下 Issue 页面不显示该字段，网页筛选框查 `is:issue field.priority:high` 返回 **0 条**。
-- 登录态的 REST 搜索 API 会返回结果，**但结果与真实字段值对不上**。`velapulse/.github` 四个测试单的 `Priority` 实际是 `#2`=High、`#3`=Low、`#5`=Urgent、`#4` 未设值，而 `field.priority:high` 把这四个全返回，`field.priority:low`／`urgent`／`medium`／`high,medium` 都返回 0；把 `#2` 从 High 改成 Medium，隔 150 秒再查结果不变。
-- `field:Priority`（只写字段名不写值）被忽略，返回全部 Issue；`priority:High` 不是有效写法，返回 0。字段名大小写两种写法（`field.priority` 与 `field.Priority`）结果相同。
-- 匿名公开视图的 Issues 筛选侧栏实测只有 Author／Labels／Projects／Milestones／Assignees／Types，**没有优先级入口**；官方给的唯一写法就是搜索框里的 `field.<字段名>:<值>`，也就是上面这条不可靠的查询。
-- **组织成员登录后的网页视图未验证**（验证需要一个组织成员的登录态）。在确认之前，不要把按优先级筛选写进依赖查询串的流程或脚本；需要按优先级看单时，直接看 Issue 上的 `Priority` 字段。
+- **组织成员登录后的网页视图按值生效**：在 `velapulse/.github` 的 Issues 页面搜索框查 `is:issue field.priority:High`，只返回 `Priority`=High 的 `#2`，同时排除了 Low 的 `#3`、Urgent 的 `#5` 和未设值的 `#4`。Issue 列表项上直接显示 `Priority` 徽标，Issue 的 `Fields` 面板也可以直接选值。值的写法按选项名写（`Urgent`／`High`／`Medium`／`Low`）；实测用的是 `High`，全小写未验证，其余三个取值也未逐一实测。
+- **匿名公开视图查不到**：`Priority` 字段可见性是 `ORG_ONLY`，匿名视图下 Issue 页面与列表都不显示该字段，搜索框查 `is:issue field.priority:high` 返回 **0 条**。这条查询只在组织成员登录时可用。
+- **REST 搜索 API 的结果不可信，不要用它取数**：`GET /search/issues`（`gh api search/issues`）对同一条 `field.priority:high` 两次实测结果不同（先返回 4 条，后返回全部 5 条），`high,medium` 先返回 0、后返回根本没有 `Priority` 的 `#1`，`low`／`urgent`／`medium` 一直返回 0。写脚本时不要依赖它。
+- **筛选侧栏和排序菜单都没有优先级入口**：Issues 页面左侧筛选只有 Author／Labels／Projects／Milestones／Assignees／Types，排序菜单只有 Created on／Last updated／Total comments／Best match／Reactions。按优先级筛单只能靠搜索框这条查询。
+- `field:Priority`（只写字段名不写值）在 REST 侧被忽略，返回全部 Issue；`priority:High` 不是有效写法，返回 0。
 
 ## 常见误用
 
