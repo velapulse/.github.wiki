@@ -243,7 +243,7 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 
 官方语法是 `field.<字段名>:<值>`，例如 `field.priority:high`、`field.priority:high,medium`（逗号表示「或」）、`field."target date":>=2026-03-01`。**本组织可以用它在网页筛选框里按优先级筛单，但只能用网页、不能用 REST 搜索 API。**
 
-- **组织成员登录后的网页视图按值生效**：在 `velapulse/.github` 的 Issues 页面搜索框查 `is:issue field.priority:High`，只返回 `Priority`=High 的 `#2`，同时排除了 Low 的 `#3`、Urgent 的 `#5` 和未设值的 `#4`。Issue 列表项上直接显示 `Priority` 徽标，Issue 的 `Fields` 面板也可以直接选值。值的写法按选项名写（`Urgent`／`High`／`Medium`／`Low`）；实测用的是 `High`，全小写未验证，其余三个取值也未逐一实测。
+- **组织成员登录后的网页视图按值生效**：在 `velapulse/.github` 的 Issues 页面搜索框查 `is:issue field.priority:High`，只返回 `Priority`=High 的 `#2`，同时排除了 Low 的 `#3`、Urgent 的 `#5` 和未设值的 `#4`。Issue 列表项上直接显示 `Priority` 徽标，Issue 的 `Fields` 面板也可以直接选值。值的写法按选项名写（`Urgent`／`High`／`Medium`／`Low`）；维护者在登录视图实测各取值查询均正常，全小写写法未验证。
 - **匿名公开视图查不到**：`Priority` 字段可见性是 `ORG_ONLY`，匿名视图下 Issue 页面与列表都不显示该字段，搜索框查 `is:issue field.priority:high` 返回 **0 条**。这条查询只在组织成员登录时可用。
 - **REST 搜索 API 的结果不可信，不要用它取数**：`GET /search/issues`（`gh api search/issues`）对同一条 `field.priority:high` 两次实测结果不同（先返回 4 条，后返回全部 5 条），`high,medium` 先返回 0、后返回根本没有 `Priority` 的 `#1`，`low`／`urgent`／`medium` 一直返回 0。写脚本时不要依赖它。
 - **筛选侧栏和排序菜单都没有优先级入口**：Issues 页面左侧筛选只有 Author／Labels／Projects／Milestones／Assignees／Types，排序菜单只有 Created on／Last updated／Total comments／Best match／Reactions。按优先级筛单只能靠搜索框这条查询。
