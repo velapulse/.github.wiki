@@ -99,10 +99,4 @@ Issue 保存结论与理由、批准人账号与日期、固定修订或固定�
 
 申请时写明原因、适用仓与阶段、负责人；批准时补全补偿措施、复查或退出条件和决定链接。记录与恢复要求见[例外与回退](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#例外与回退)。
 
-## 参考
-
-- [Pulse 仓库治理提案](https://github.com/Luo-root/pulse/issues/545)
-- XEngineer：[产品设计规范](https://github.com/1024XEngineer/XEngineer/wiki/01-%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E8%A7%84%E8%8C%83)、[GitHub 过程管理规范](https://github.com/1024XEngineer/XEngineer/wiki/03-GitHub-%E8%BF%87%E7%A8%8B%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83)
-- LAS：[Proposal 写法与评审](https://las-wiki.qiniu.io/%E6%8C%87%E5%8D%97/Proposal-%E5%86%99%E6%B3%95%E4%B8%8E%E8%AF%84%E5%AE%A1/)、[Proposal、Issue 和 PR 使用指南](https://las-wiki.qiniu.io/%E6%8C%87%E5%8D%97/Proposal-%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/)
-
 [返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)
