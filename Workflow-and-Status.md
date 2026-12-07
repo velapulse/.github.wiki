@@ -246,7 +246,8 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 - 本组织 `Priority` 字段的可见性是 `ORG_ONLY`：匿名公开视图下 Issue 页面不显示该字段，网页筛选框查 `is:issue field.priority:high` 返回 **0 条**。
 - 登录态的 REST 搜索 API 会返回结果，**但结果与真实字段值对不上**。`velapulse/.github` 四个测试单的 `Priority` 实际是 `#2`=High、`#3`=Low、`#5`=Urgent、`#4` 未设值，而 `field.priority:high` 把这四个全返回，`field.priority:low`／`urgent`／`medium`／`high,medium` 都返回 0；把 `#2` 从 High 改成 Medium，隔 150 秒再查结果不变。
 - `field:Priority`（只写字段名不写值）被忽略，返回全部 Issue；`priority:High` 不是有效写法，返回 0。字段名大小写两种写法（`field.priority` 与 `field.Priority`）结果相同。
-- **组织成员登录后的网页视图未验证。** 在确认之前，不要把按优先级筛选写进依赖查询串的流程或脚本；需要按优先级排时用 Issue 列表的字段视图，或由成员登录后自行筛选。
+- 匿名公开视图的 Issues 筛选侧栏实测只有 Author／Labels／Projects／Milestones／Assignees／Types，**没有优先级入口**；官方给的唯一写法就是搜索框里的 `field.<字段名>:<值>`，也就是上面这条不可靠的查询。
+- **组织成员登录后的网页视图未验证**（验证需要一个组织成员的登录态）。在确认之前，不要把按优先级筛选写进依赖查询串的流程或脚本；需要按优先级看单时，直接看 Issue 上的 `Priority` 字段。
 
 ## 常见误用
 
