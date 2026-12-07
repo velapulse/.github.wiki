@@ -8,12 +8,12 @@
 | --- | --- | --- |
 | Issue 进展 | Issue 的 **Status** 字段 | 组织已启用 Issue Fields；例如 `#1`、`#31` 当前显示 `status=Backlog`、`type=Task`。Issue 状态目前是 GitHub public preview，行为可能变化。各仓若未显示该字段，由该仓维护者确认是否启用；未启用前在正文开头写「状态：…」代替。 |
 | Issue 类型 | Issue 的 **Type** 字段 | 组织已启用 `Bug`／`Feature`／`Task`。没有 Type 时在正文开头写清性质，不妨碍提交。 |
-| Issue 优先级 | `urgent`／`high`／`medium`／`low` 标签 | 组织统一用这四个标签记优先级（尚未创建；**创建标签属于设置变更**，须先获准再由有权限的人执行）。**它们只表示优先级**，不表示进度、结论或工作量。原生 `Priority` 字段存在但不再作为载体，原因与实测见下方「按优先级」。 |
+| Issue 优先级 | `urgent`／`high`／`medium`／`low` 标签 | 组织统一用这四个标签记优先级（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**，须先获准再由有权限的人执行）。**它们只表示优先级**，不表示进度、结论或工作量。原生 `Priority` 字段存在但不再作为载体，原因与实测见下方「按优先级」。 |
 | 提案结论 | 批准人的结论评论与正文开头 | `proposal` 系列标签只作可选索引，尚未创建；**创建标签属于设置变更**，须先获准再由有权限的人执行。未创建前在正文开头写「提案结论：待决／接受／拒绝／暂缓／撤回／被取代」。 |
 | PR 进展 | PR 自身的 Draft／Ready／Merged／Closed | GitHub 原生状态，不另建标签。 |
 | 排期 | Milestone | 记**交付目标**；优先级由 `urgent`／`high`／`medium`／`low` 标签记，两者不能互相代替。 |
 
-状态字段与标签只表达「现在在哪一步」，不代表决定结果，也不代替正文里的理由。**提案尤其要把两件事分开：Issue 的 Status 是「这件事走到哪一步」，提案结论是「批准人怎么判的」。**
+状态字段只表达「现在在哪一步」。标签分三类：分类与分流标签表达性质，优先级标签（`urgent`／`high`／`medium`／`low`）表达优先级，`proposal` 系列只作可选索引——**都不代表决定结果，也不代替正文里的理由**。**提案尤其要把两件事分开：Issue 的 Status 是「这件事走到哪一步」，提案结论是「批准人怎么判的」。**
 
 Type、标签与优先级具体怎么选，见[贡献与交付的开单速查](https://github.com/velapulse/.github/wiki/Contributing#开单速查-type-与-label-怎么选)。
 
@@ -237,18 +237,18 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 | `is:pr is:merged -label:released` | 全部已合并的 PR——`released` 尚未创建时取反等于「全部」（实测 8=8），要靠人工或 Milestone 核对哪些还没上线 |
 | `is:pr is:merged label:<需要发布的标签> -label:released` | 标签方案定下来之后的精确版本 |
 
-`released` 与拟议的 `needs-release` **都不作为开单或结项前提**；优先级用 `urgent`／`high`／`medium`／`low` 标签（尚未创建）。**`label:` 不支持通配符**（实测 `label:P*` 返回 0，而 `label:P1` 有结果），所以前缀式标签族——比如参考材料里用的 `svr/*`——不能用一条查询覆盖：要么逐个列出（`label:svr/api,svr/web`，逗号表示「或」），要么改用一个单一标签。**发布核对用哪种标签方案尚未决定**；创建标签前，先用上面第一条加人工核对，不要直接照抄 `label:svr/*`。
+`released` 与拟议的 `needs-release` **都不作为开单或结项前提**；优先级用 `urgent`／`high`／`medium`／`low` 标签（已在 `.github` 创建）。**`label:` 不支持通配符**（实测 `label:P*` 返回 0，而 `label:P1` 有结果），所以前缀式标签族——比如参考材料里用的 `svr/*`——不能用一条查询覆盖：要么逐个列出（`label:svr/api,svr/web`，逗号表示「或」），要么改用一个单一标签。**发布核对用哪种标签方案尚未决定**；创建标签前，先用上面第一条加人工核对，不要直接照抄 `label:svr/*`。
 
 ### 按优先级
 
-**优先级用 `urgent`／`high`／`medium`／`low` 四个标签记录**（尚未创建；创建标签属于设置变更，须先获准再由有权限的人执行）。这四个标签**只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段（High／Medium／Low）记工作量，别混用。
+**优先级用 `urgent`／`high`／`medium`／`low` 四个标签记录**（已在 `.github` 创建；其他仓接入时按需创建，创建标签属于设置变更，须先获准再由有权限的人执行）。这四个标签**只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段（High／Medium／Low）记工作量，别混用。
 
 | 查询串 | 回答什么问题 |
 | --- | --- |
 | `is:issue is:open label:high` | 优先级为 high 的在办单 |
 | `is:issue is:open label:high,urgent` | 优先级为 high 或 urgent 的在办单（逗号表示「或」） |
 
-日常筛选直接在 Issues 页面左侧的 Labels 里点选，不用记查询串。**`label:` 不支持通配符**，所以多值要逐个列出并用逗号连接，不能写 `label:priority/*` 这类前缀族。
+日常筛选直接在 Issues 页面左侧的 Labels 里点选，不用记查询串。**`label:` 不支持通配符**，所以多值要逐个列出并用逗号连接；这四个标签是裸名、不带前缀。
 
 **为什么不用原生 `Priority` 字段**（2026-12-07 实测）：
 
@@ -257,7 +257,7 @@ Issue 状态可以用 `status:`、`category:`、`has:status`、`no:status` 搜�
 - 组织成员登录视图下手打查询是准确的（`field.priority:High` 只返回 `Priority`=High 的单），但每次都要打字，可用性明显低于标签。
 - **REST 搜索 API（`GET /search/issues`）对 `field.` 的结果不可信**：同一条 `field.priority:high` 两次实测结果不同（先 4 条，后全部 5 条），`high,medium` 甚至返回没有该字段值的单。脚本取数不要用它。
 
-`deep-code-review` 已有 `P1`／`P2`／`P3` 标签。接入时由该仓决定是映射到组织四档还是记为例外，组织规则不替它决定；映射或例外都记在该仓 Wiki 与议题里。
+其他仓已有的优先级标签（例如 `P1`／`P2`／`P3`）由该仓自己决定是映射到组织四档还是记为例外；组织规则不替它决定，映射或例外都记在该仓 Wiki 与议题里。
 
 ## 常见误用
 

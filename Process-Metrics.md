@@ -64,14 +64,14 @@
 
 全部可以用 GitHub 查询串加 Issue／PR 时间线手工统计，**不需要引入新工具**。查询串见[流程与状态](https://github.com/velapulse/.github/wiki/Workflow-and-Status#常用查询)；时长类指标从 Issue／PR 的时间线事件读时间戳；状态类指标用 `status:` 搜索（目前是 public preview，只匹配 Issue）。六个容易踩的坑：
 
-- **网页筛选框和 REST 搜索 API 的结果可能不同。** 本页与《流程与状态》的查询串都在仓库 Issues／PR 页面搜索框验证过；`GET /search/issues` 对个别语法结果不同（`type:` 的 `OR` 组合网页返回 3、REST 返回 0）。脚本取数时按 REST 的实际结果为准，并注明取数方式。
+- **网页筛选框和 REST 搜索 API 的结果可能不同。** 本页与《流程与状态》的查询串以仓库 Issues／PR 页面的搜索框为准；`GET /search/issues` 对个别语法结果不同（`type:` 的 `OR` 组合网页返回 3、REST 返回 0）。脚本取数时按 REST 的实际结果为准并注明取数方式，`field.` 这类自定义字段查询不要用 REST。
 - **`type:` 可以筛 Issue Type**：`type:Task`／`type:Bug`／`type:Feature`，大小写不敏感，实测 `type:Task` 命中 `#1`、`#31`。但 `type:issue`／`type:pr` 是「这是 Issue 还是 PR」的老语义，和 `is:` 混用会互相覆盖（实测 `is:issue type:pr` 返回全部 Issue，不是 0）——**Issue／PR 用 `is:` 表达，Issue Type 用 `type:` 表达**。`has:issueType`／`no:issueType` 实测不可用（该仓只有 1 个 Issue 有 Type，两者都返回 23），不要写进查询。**没设 Type 的单搜不到**，所以 `type:Task` 兜底会漏单。
-- **优先级用 `urgent`／`high`／`medium`／`low` 标签取数**（`label:high`；多值用逗号 `label:high,urgent`），标签尚未创建前取不到数。原生 `Priority` 字段不作为载体：它在 Issues 页面没有筛选入口、只能手打 `field.priority:<值>`，且 **REST 搜索 API 对 `field.` 的结果不可信**（同一查询两次实测结果不同，还会返回没有该字段值的单）。
+- **优先级用 `urgent`／`high`／`medium`／`low` 标签取数**（`label:high`；多值用逗号 `label:high,urgent`），该仓尚未创建这四个标签时取不到数。原生 `Priority` 字段不作为载体：它在 Issues 页面没有筛选入口、只能手打 `field.priority:<值>`，且 **REST 搜索 API 对 `field.` 的结果不可信**（同一查询两次实测结果不同，还会返回没有该字段值的单）。
 - **`label:` 不支持通配符**，前缀式标签族要逐个列出或改用单一标签。
 - **取反查询会把没有该字段的旧记录一起算进来**：`-status:Backlog` 包含没有 Status 的 Issue（官方文档写明）。实测 `deep-code-review` 23 个 Issue 中 `status:Backlog`=4、`no:status`=1；`-status:Backlog` 不带 `is:open` 是 19，**带上 `is:open` 只有 1**。`-label:released` 在标签未创建时等于「全部」。统计前先确认分母、是否只算在办单，必要时加 `-no:status`。
 - **`updated:` 不等于进入评审的时间**，它统计任意更新（评论、改标签、改状态）；`In review` 超期要从时间线读本轮进入 `In review` 的时间戳。
 
-标签 `proposal` 系列、`released` 与优先级四档尚未创建时，相关指标暂时取不到数，改用上面的替代查询。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
+标签 `proposal` 系列与 `released` 尚未创建、优先级四档在该仓尚未创建时，相关指标暂时取不到数，改用上面的替代查询。创建标签属于设置变更，按[权限与门禁执行](https://github.com/velapulse/.github/wiki/Permissions-and-Gates)处理。
 
 ## 怎么用
 

@@ -14,7 +14,7 @@
 
 ### 开单速查 Type 与 Label 怎么选
 
-组织已启用 Issue Type（`Bug`／`Feature`／`Task`）。原生 `Priority` 字段也存在，但**优先级改用 `urgent`／`high`／`medium`／`low` 四个标签记录**（尚未创建；不用原生字段的原因见[流程与状态的「按优先级」](https://github.com/velapulse/.github/wiki/Workflow-and-Status#按优先级)）。**先选 Type，再按需贴标签；标签不决定进度。** 两仓目前都还没有 Issue／PR 模板，下表是照着选的，不是填表用的；本页也不启用组织默认模板。
+组织已启用 Issue Type（`Bug`／`Feature`／`Task`）。原生 `Priority` 字段也存在，但**优先级改用 `urgent`／`high`／`medium`／`low` 四个标签记录**（已在 `.github` 创建；其他仓接入时按需创建；不用原生字段的原因见[流程与状态的「按优先级」](https://github.com/velapulse/.github/wiki/Workflow-and-Status#按优先级)）。**先选 Type，再按需贴标签；标签不决定进度。** 两仓目前都还没有 Issue／PR 模板，下表是照着选的，不是填表用的；本页也不启用组织默认模板。
 
 | 创建时遇到的情况 | Issue Type | 可配的标签 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@
 | 事项 | 怎么记 |
 | --- | --- |
 | 这是提案 | `proposal` 只标「这是提案」，不代表结论；`proposal/accepted`、`proposal/rejected`、`proposal/not-plan` 若启用应互斥，且只反映已记录的结论。标签尚未创建前在正文**开头**写「提案结论：…」 |
-| 优先级 | 用 `urgent`／`high`／`medium`／`low` 标签（尚未创建，创建属于设置变更）。**这四个标签只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段记工作量，别混用 |
+| 优先级 | 用 `urgent`／`high`／`medium`／`low` 标签（已在 `.github` 创建；其他仓接入时按需创建，**创建标签属于设置变更**）。**这四个标签只表示优先级**，不表示进度、结论或工作量——组织另有 `Effort` 字段记工作量，别混用 |
 | 发布 | `released` 和拟议的 `needs-release` **都不作为开单或结项前提**；发布与验证以实际版本与验证记录为准 |
 
 **没权限或没看到控件就正常提交。** 在正文**开头按需分行**写清下面四件事，由有权限的维护者补上字段与标签。**每项各占一行，只写用得上的那几项，不要让几项都挤在「首行」**（普通缺陷单只写「性质」和「进度」）：
