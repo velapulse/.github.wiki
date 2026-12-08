@@ -26,7 +26,7 @@
 | 技术契约与生效设置 | 对应仓的源码、版本化文档、配置和 GitHub 设置。 |
 | 公开入口 | 组织主页、官网和仓库 README 各自维护入口，链接到规则或技术文档。 |
 
-共用规则通过[组织治理仓的 Issues](https://github.com/velapulse/.github/issues)讨论，单仓适配在对应仓跟踪。
+项目工程事项在责任仓跟踪，跨仓协作关联各仓 Issue。需要组织裁决的事项按[审议与裁决](https://github.com/velapulse/.github/wiki/Proposals#审议与裁决)提交至[组织治理仓的 Issues](https://github.com/velapulse/.github/issues)。
 
 ## 六条底线
 
