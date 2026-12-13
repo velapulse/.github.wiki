@@ -32,14 +32,22 @@
 
 缺陷先写复现现象。多轮排查在评论记录证据、排除项和下一步；确认根因后，将决定及修复办法回填正文。
 
+## 开发分支与工作目录
+
+新分支按工作内容命名。有关联 Issue 时用 `<type>/<Issue 号>-<简述>`，如 `refactor/593-root-facade`；无需单独建 Issue 的小改动用 `<type>/<简述>`，如 `docs/quickstart-typo`。类型选 `feat`、`fix`、`refactor`、`perf`、`docs`、`test`、`ci`、`chore` 或 `release`。不以工具名作前缀，默认不加日期。已有分支无需批量改名。
+
+需要并行开发时，可用 Git worktree 为任务建立独立工作目录。建议从主仓根目录按 `../.worktrees/<仓库>/<分支标识>` 布置，例如 `../.worktrees/pulse/refactor-593-root-facade`。需要留档的基准原始数据等产物应另存到工作目录之外。
+
 ## 从推送到提交审查
 
-1. **限定范围。** 常规改动走 PR，紧急恢复按[应急预授权](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#紧急恢复)处理。一个 PR 尽量交付一个可审、可验、可回退的变化。推送时创建或更新 PR，核对目标仓、分支和 head SHA，范围或证据未齐用 Draft。
+1. **限定范围。** 常规改动走 PR，紧急恢复按[应急预授权](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#紧急恢复)处理。能作为一个完整变化评审、验证和回退的工作放在同一个 PR，不按开发步骤拆分。需要独立评审、验收或回退的部分再拆分。推送时创建或更新 PR，核对目标仓、分支和 head SHA，范围或证据未齐用 Draft。
 2. **填写 PR。** 写清关联与目的、主要类型、影响与兼容、验证证据和审查关注点。主要类型选缺陷、功能、设计、维护或 CI 与发布；跨仓引用写全名。按[关单条件](https://github.com/velapulse/.github/wiki/Workflow-and-Status#什么时候可以关闭)选择 `Closes #编号` 或 `Refs #编号`。
 3. **送审。** 自审最终差异后转 Ready，说明实际运行的命令、环境、结果和未验证范围。用修复、反证或明确取舍处理意见；范围有实质变化时重新请求评审。
 4. **合并。** 维护者核对当前 head 的检查、评审和冲突后决定合并。
 
 ### PR 类型的最低证据
+
+按主要类型准备下表所列证据，再按[变更影响补充验证](https://github.com/velapulse/.github/wiki/Quality-and-Release#按变更影响补充验证)。
 
 | PR 类型 | 证据 |
 | --- | --- |
@@ -64,5 +72,13 @@
 作者和维护者负责核对评审意见、明确处理结果。AI 审查提供线索，不批准、不决定优先级，也不对未审查的内容作结论。公开接口、跨仓权限和不可逆操作由维护者指定独立人工复核；暂缺合适评审人时保留 Draft 或缩小范围。
 
 仓库按本仓约定补充自审，例如 Pulse 在创建 PR 前由独立子 Agent 用 `deep-code-review` 检查最终差异，因评审调整后先复审再提交。此类复核不替代独立人工复核。需要偏离共用流程时按[例外与回退](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#例外与回退)记录。
+
+## 合并后的清理
+
+PR 合并后，分别核对本地和远端分支。**合并只覆盖当时提交的改动。** 对照 PR 合并时的源分支提交与待清理分支的当前提交，检查后续提交和未推送的工作。采用 squash 或 rebase 合并时，结合 PR 最终差异和目标分支内容核实，不能只看提交号或 `git branch --merged`。仍有任务依赖、改动去向不明或尚未确认已并入或被替代的分支，先保留。
+
+1. **检查本地工作。** 确认没有待保留的已暂存、未暂存或未跟踪文件，并检查被 Git 忽略的基准数据等产物是否已归档。其他开发者或 Agent 仍在使用的目录和分支不得清理。
+2. **区分工作目录。** 主工作目录保留，确认可安全切换后切回默认分支。仅移除本次任务专用、已停止使用的临时 worktree；确认没有工作目录仍检出该分支后，再删除本地任务分支。
+3. **分别处理远端和结项。** 远端分支按[远端分支清理](https://github.com/velapulse/.github/wiki/Repository-Maintenance#远端分支清理)处理。清理分支不改变 Issue 状态；仍需发布或上线验证的 Issue 保持开放，按[关单条件](https://github.com/velapulse/.github/wiki/Workflow-and-Status#什么时候可以关闭)验收后再关闭。
 
 [返回组织 Wiki](https://github.com/velapulse/.github/wiki/Home)

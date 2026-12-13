@@ -29,6 +29,12 @@
 4. **核对迁移兼容。** 按项目验证既有接口、消费路径、下游兼容、必需检查和旧入口。涉及 Go 模块时检查冷缓存消费；改接口、路径或发版按各自范围审议和验收。
 5. **回填验收。** 更新本仓 Wiki 的生效范围和延期项，逐仓记录证据。Bot 单独按[逐仓准入与验收](https://github.com/velapulse/.github/wiki/Review-Bot#逐仓准入与验收)办理。
 
+## 远端分支清理
+
+仓库维护者按需启用 GitHub 的 **Automatically delete head branches**。启用前核对长期维护或复用的源分支是否有保护，按[设置变更流程](https://github.com/velapulse/.github/wiki/Permissions-and-Gates#不可逆或对外可见操作的事前审批)取得授权，由具备权限的管理员配置。用启用后合并的普通同仓 PR 核对源分支是否自动删除，并记录结果。分支保护和仓库规则可能阻止删除；来自 fork 的 PR 取决于源仓的设置及合并者对源仓的写权限。
+
+自动删除不追溯已合并的旧分支。存量分支逐条核对，保留默认分支、受保护分支、开放 PR 的源分支和目标分支，以及仍有任务依赖的分支。其余分支按[合并后的清理](https://github.com/velapulse/.github/wiki/Contributing#合并后的清理)核对当前提交；无法证明改动已并入或被替代时保留。
+
 ## 组织默认社区文件
 
 组织 Wiki 负责说明规则，模板、标签、CI 和 Ruleset 在各自位置配置。公开 `.github` 主仓的标准 `SECURITY.md` 属于 [GitHub 默认社区文件](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)，会被没有自有安全策略的仓使用。仅面向 `.github` 本仓的报告渠道放在本仓 README；组织默认安全策略另行审议，不用空文件占位。
